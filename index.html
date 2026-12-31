@@ -83,7 +83,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 </div>
 </div>
 <div class="grid" style="margin-top:20px">
-<div class="card"><div class="stat">3D</div><h3>Lihat lapisan pertahanan</h3><p class="muted">Putar firewall, perangkat Wi-Fi/VPN, dan server. Pisahkan komponen dan pelajari fungsi tiap lapisan keamanan.</p></div>
+<div class="card"><div class="stat">3D</div><h3>Lihat lapisan pertahanan</h3><p class="muted">Putar tembok api berapi dengan perisai, gembok VPN dengan cincin enkripsi, dan brankas data server. Pisahkan komponen dan pelajari fungsi tiap lapisan keamanan.</p></div>
 <div class="card"><div class="stat">MFA</div><h3>Amankan akun</h3><p class="muted">Kata sandi kuat, autentikasi multifaktor, dan waspada social engineering serta phishing.</p></div>
 <div class="card"><div class="stat">SOS</div><h3>Tangani insiden</h3><p class="muted">Kenali tanda serangan, isolasi perangkat, laporkan, pulihkan data dari cadangan, lalu evaluasi.</p></div>
 <div class="card"><div class="stat">✓</div><h3>Sertifikat terverifikasi</h3><p class="muted">Nilai minimal 70 dapat membuat sertifikat berkode yang bisa diperiksa.</p></div>
@@ -529,38 +529,129 @@ function animate(){
   if(autoRotate&&modelGroup)modelGroup.rotation.y+=.008;
   if(renderer)renderer.render(scene,camera);
 }
-function box(w,h,d,color,x,y,z,dir){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:color,roughness:.45,metalness:.25}));
-  m.position.set(x,y,z);m.userData.base=new THREE.Vector3(x,y,z);m.userData.dir=dir||new THREE.Vector3(0,1,0);
+function mesh(geo,color,x,y,z,dir,opts){
+  opts=opts||{};
+  const mat=new THREE.MeshStandardMaterial({color:color,roughness:.42,metalness:.28,transparent:!!opts.opacity,opacity:opts.opacity||1,emissive:opts.emissive||0x000000,wireframe:!!opts.wireframe});
+  const m=new THREE.Mesh(geo,mat);
+  m.position.set(x,y,z);
+  m.rotation.set(opts.rx||0,opts.ry||0,opts.rz||0);
+  if(opts.scale)m.scale.set(opts.scale,opts.scale,opts.scale);
+  m.userData.base=new THREE.Vector3(x,y,z);
+  m.userData.dir=dir||new THREE.Vector3(0,1,0);
   modelGroup.add(m);parts3d.push(m);return m;
 }
-function cyl(r,h,color,x,y,z,rz){
-  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),new THREE.MeshStandardMaterial({color:color,roughness:.4,metalness:.3}));
-  m.position.set(x,y,z);m.rotation.z=rz||0;m.userData.base=new THREE.Vector3(x,y,z);m.userData.dir=new THREE.Vector3(x*.4,1,0);
-  modelGroup.add(m);parts3d.push(m);return m;
+function box(w,h,d,color,x,y,z,dir,opts){return mesh(new THREE.BoxGeometry(w,h,d),color,x,y,z,dir,opts)}
+function cyl(r,h,color,x,y,z,dir,opts){return mesh(new THREE.CylinderGeometry(r,r,h,28),color,x,y,z,dir,opts)}
+function ball(r,color,x,y,z,dir,opts){return mesh(new THREE.SphereGeometry(r,24,18),color,x,y,z,dir,opts)}
+function cone(r,h,color,x,y,z,dir,opts){return mesh(new THREE.ConeGeometry(r,h,24),color,x,y,z,dir,opts)}
+function ring(r,tube,color,x,y,z,dir,opts){
+  opts=opts||{};
+  return mesh(new THREE.TorusGeometry(r,tube,12,64,opts.arc||Math.PI*2),color,x,y,z,dir,opts);
+}
+function shield(x,y,z,scale,dir,color){
+  const sh=new THREE.Shape();
+  sh.moveTo(0,1.15);
+  sh.quadraticCurveTo(.55,.95,1.0,.9);
+  sh.quadraticCurveTo(1.0,.05,.72,-.55);
+  sh.quadraticCurveTo(.45,-1.0,0,-1.25);
+  sh.quadraticCurveTo(-.45,-1.0,-.72,-.55);
+  sh.quadraticCurveTo(-1.0,.05,-1.0,.9);
+  sh.quadraticCurveTo(-.55,.95,0,1.15);
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:.24,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:2});
+  geo.translate(0,0,-.12);
+  mesh(geo,color||0x2563eb,x,y,z,dir,{scale:scale,emissive:0x0a2a66});
+  /* tanda centang putih di perisai */
+  const d=dir;
+  box(.16,.62,.1,0xffffff,x-.24*scale,y-.08*scale,z+.2*scale,d,{rz:.65,scale:scale});
+  box(.16,.95,.1,0xffffff,x+.22*scale,y+.05*scale,z+.2*scale,d,{rz:-.6,scale:scale});
+}
+function padlock(x,y,z,scale,dir){
+  /* gembok: badan oranye, lengkung perak, lubang kunci gelap */
+  ring(.52*scale,.13*scale,0xe5e7eb,x,y+.62*scale,z,dir,{arc:Math.PI});
+  box(1.45*scale,1.15*scale,.48*scale,0xf97316,x,y,z,dir,{emissive:0x431407});
+  box(1.45*scale,.18*scale,.52*scale,0xea580c,x,y+.48*scale,z,dir,{});
+  cyl(.17*scale,.1*scale,0x111827,x,y+.12*scale,z+.27*scale,dir,{rx:Math.PI/2});
+  box(.16*scale,.42*scale,.1*scale,0x111827,x,y-.22*scale,z+.27*scale,dir,{});
+}
+function attackArrow(x,y,z,dir){
+  /* panah serangan merah menuju tembok (arah -z), berhenti sebelum tembok */
+  cyl(.09,.95,0xef4444,x,y,z+.55,dir,{rx:Math.PI/2,emissive:0x450a0a});
+  cone(.27,.62,0xdc2626,x,y,z-.15,dir,{rx:-Math.PI/2,emissive:0x450a0a});
+  ball(.13,0xfca5a5,x,y,z+1.08,dir,{});
+}
+function flame(x,y,z,scale,dir){
+  cone(.3*scale,.95*scale,0xf97316,x,y,z,dir,{rz:.12,emissive:0x7c2d12});
+  cone(.17*scale,.62*scale,0xfacc15,x,y-.08*scale,z+.06,dir,{rz:-.1,emissive:0x713f12});
 }
 function buildModel(type){
   if(!scene)return;
   if(modelGroup)scene.remove(modelGroup);
   modelGroup=new THREE.Group();parts3d=[];
-  modelGroup.rotation.set(.25,-.55,0);scene.add(modelGroup);
+  modelGroup.rotation.set(.14,-.38,0);scene.add(modelGroup);
+  const FWD=new THREE.Vector3(0,0,1),UP=new THREE.Vector3(0,1,0),NONE=new THREE.Vector3(0,0,0);
   if(type==='server'){
-    box(3.4,2.6,3.8,0x1f2937,0,0,0,new THREE.Vector3(0,0,0));
-    for(let i=0;i<4;i++)box(2.8,.32,.12,0x334155,0,-.85+i*.55,1.96,new THREE.Vector3(0,0,1));
-    for(let i=0;i<6;i++)box(.18,.18,.08,i%2?0x22c55e:0xf97316,-1.1+i*.42,.95,2.02,new THREE.Vector3(0,.4,1));
-    box(1.5,.18,1.5,0x0ea5e9,0,1.45,0,new THREE.Vector3(0,1,0));
-  }else{
-    const ports=type==='switch'?12:5;
-    box(4.6,.65,2.7,type==='switch'?0x164e63:0x111827,0,0,0,new THREE.Vector3(0,0,0));
-    box(4.2,.16,2.3,0x1e3a5f,0,.42,0,new THREE.Vector3(0,1,0));
-    box(1.15,.28,1.15,0x0ea5e9,-.9,.62,-.25,new THREE.Vector3(-.4,1,0));
-    box(1.4,.12,.7,0x22c55e,.85,.58,-.35,new THREE.Vector3(.4,1,0));
-    for(let i=0;i<ports;i++){
-      const x=-2+i*(4/(ports-1));
-      box(.28,.34,.18,0xf59e0b,x,-.02,1.42,new THREE.Vector3(0,0,1));
-      box(.09,.09,.06,0x22c55e,x,.28,1.44,new THREE.Vector3(0,.5,1));
+    /* ===== Brankas data server: database + perisai + cadangan ===== */
+    box(5.2,.28,3.4,0x0f2748,0,-1.62,0,NONE,{});
+    for(let i=0;i<3;i++){
+      const y=-1.05+i*.72;
+      cyl(1.12,.62,i%2?0x0369a1:0x0284c7,-.75,y,-.25,new THREE.Vector3(-.5,i-1,0),{emissive:0x082f49});
+      ring(1.12,.045,0x7dd3fc,-.75,y+.31,-.25,new THREE.Vector3(-.5,i-1,0),{rx:Math.PI/2});
+      ball(.09,0x22c55e,-1.35,y,.72,new THREE.Vector3(-.5,0,1),{emissive:0x14532d});
+      ball(.09,0xfacc15,-1.02,y,.86,new THREE.Vector3(-.3,0,1),{emissive:0x713f12});
     }
-    if(type==='router'){cyl(.07,2.1,0xe5e7eb,-2.15,1.25,-.9,.35);cyl(.07,2.1,0xe5e7eb,2.15,1.25,-.9,-.35)}
+    /* panah melingkar hijau = cadangan data / pemulihan */
+    ring(1.55,.07,0x22c55e,-.75,1.15,-.25,UP,{rx:Math.PI/2.35,arc:Math.PI*1.55,emissive:0x14532d});
+    cone(.2,.45,0x22c55e,.62,1.32,.28,new THREE.Vector3(1,.4,0),{rz:-2.25,emissive:0x14532d});
+    /* perisai besar di depan kanan + gembok kecil di depan kiri */
+    shield(1.35,-.25,.75,1.05,new THREE.Vector3(.7,0,1),0x1d4ed8);
+    padlock(-1.95,-.95,1.05,.62,new THREE.Vector3(-.8,-.2,1));
+    ball(.14,0x38bdf8,2.25,1.25,.2,new THREE.Vector3(1,.7,0),{});
+    ball(.11,0x22c55e,-2.3,1.05,-.4,new THREE.Vector3(-1,.7,0),{});
+  }else if(type==='switch'){
+    /* ===== Wi-Fi / VPN: gembok + cincin enkripsi + sinyal ===== */
+    ball(1.95,0x1d4ed8,0,.05,-.85,NONE,{wireframe:true,opacity:.32});
+    ring(2.25,.06,0x22d3ee,0,0,0,new THREE.Vector3(0,0,1),{rx:1.15,ry:.35,emissive:0x164e63});
+    ring(2.45,.055,0x22c55e,0,0,-.2,new THREE.Vector3(0,0,-1),{rx:1.35,ry:-.5,emissive:0x14532d});
+    ring(2.05,.05,0xf97316,0,0,.25,new THREE.Vector3(0,1,0),{rx:.45,ry:1.05,emissive:0x431407});
+    padlock(0,-.45,.75,1.15,FWD);
+    /* busur sinyal Wi-Fi di atas gembok */
+    [.55,.92,1.29].forEach(function(r,i){
+      ring(r,.075,0x38bdf8,0,.95,.75,new THREE.Vector3(0,1,.4),{arc:1.9,rz:Math.PI/2-.95,emissive:0x0c4a6e});
+    });
+    ball(.13,0xffffff,0,.95,.78,new THREE.Vector3(0,1,.4),{});
+    /* paket data aman mengelilingi terowongan VPN */
+    [[2.15,.75,.7,0x22c55e],[-2.2,-.55,.55,0x38bdf8],[1.55,-1.45,.8,0xfacc15],[-1.6,1.35,.35,0x22c55e]].forEach(function(p){
+      ball(.17,p[3],p[0],p[1],p[2],new THREE.Vector3(p[0]*.45,p[1]*.45,.6),{emissive:0x111827});
+    });
+    box(5.2,.28,3.4,0x0f2748,0,-1.95,-.2,NONE,{});
+  }else{
+    /* ===== Firewall: tembok bata berapi + perisai + serangan tertolak ===== */
+    box(5.6,.3,3.6,0x0f2748,0,-1.72,0,NONE,{});
+    const brickColors=[0xc2410c,0x9a3412,0xea580c,0xb45309];
+    for(let row=0;row<7;row++){
+      const y=-1.28+row*.43,off=(row%2)?.5:0;
+      for(let col=-2;col<=2;col++){
+        const x=col*1.02+off*.55;
+        if(Math.abs(x)>2.45)continue;
+        box(.94,.36,.5,brickColors[(row+col+6)%4],x,y,-.35,
+          new THREE.Vector3(x*.32,(row-3)*.22,-.55),{emissive:0x2a0e02});
+      }
+    }
+    /* api di atas tembok */
+    [-2.1,-1.35,-.6,.15,.9,1.65,2.25].forEach(function(x,i){
+      flame(x,1.62,-.35,i%2?.85:1.1,new THREE.Vector3(x*.25,1,-.2));
+    });
+    /* perisai penjaga di tengah depan tembok */
+    shield(0,-.15,.55,1.18,FWD,0x2563eb);
+    /* panah serangan merah berhenti di depan tembok */
+    attackArrow(-2.15,.95,1.55,new THREE.Vector3(-.7,.35,1));
+    attackArrow(2.15,.75,1.55,new THREE.Vector3(.7,.3,1));
+    attackArrow(-2.3,-.85,1.45,new THREE.Vector3(-.7,-.3,1));
+    attackArrow(2.3,-1.0,1.45,new THREE.Vector3(.7,-.35,1));
+    /* paket hijau aman di belakang tembok */
+    ball(.16,0x22c55e,-1.7,.35,-1.25,new THREE.Vector3(-.6,.3,-1),{emissive:0x14532d});
+    ball(.16,0x38bdf8,1.7,.55,-1.25,new THREE.Vector3(.6,.3,-1),{emissive:0x0c4a6e});
+    ball(.13,0x22c55e,0,1.05,-1.3,new THREE.Vector3(0,.6,-1),{emissive:0x14532d});
   }
   setExplode(document.getElementById('explode').value);
 }
@@ -760,7 +851,7 @@ const langDict={
 'Kode tidak ditemukan di perangkat/database ini.':'Code not found on this device/database.',
 'Model 3D memerlukan koneksi internet untuk memuat Three.js.':'The 3D model needs an internet connection to load Three.js.'
 };
-Object.assign(langDict,{"Lab Cyber Security — cakbudi.my.id": "Cyber Security Lab — cakbudi.my.id", "LAB VIRTUAL KEAMANAN SIBER": "CYBER SECURITY VIRTUAL LAB", "Kenali Ancaman.": "Know the Threats.", "Lindungi Data.": "Protect the Data.", "Amankan Data.": "Secure Your Data.", "Belajar keamanan siber dari materi kemarin: pengantar keamanan siber, etika digital, social engineering, autentikasi multifaktor (MFA), hardening server, firewall, Wi-Fi, VPN, serta penanganan insiden dan pemulihan data.": "Learn cyber security: introduction, digital ethics, social engineering, multi-factor authentication (MFA), server hardening, firewall, Wi-Fi, VPN, incident handling and data recovery.", "Latihan Kuis": "Quiz Practice", "Wi-Fi / VPN": "Wi-Fi / VPN", "Server Aman": "Secure Server", "Lihat lapisan pertahanan": "See the defence layers", "Putar firewall, perangkat Wi-Fi/VPN, dan server. Pisahkan komponen dan pelajari fungsi tiap lapisan keamanan.": "Rotate the firewall, Wi-Fi/VPN device, and server. Separate the components and learn each security layer.", "Amankan akun": "Secure your accounts", "Kata sandi kuat, autentikasi multifaktor, dan waspada social engineering serta phishing.": "Strong passwords, multi-factor authentication, and awareness of social engineering and phishing.", "Tangani insiden": "Handle incidents", "Kenali tanda serangan, isolasi perangkat, laporkan, pulihkan data dari cadangan, lalu evaluasi.": "Recognise attack signs, isolate the device, report, restore data from backup, then evaluate.", "Lab Keamanan Siber 3D": "3D Cyber Security Lab", "Pilih lapisan pertahanan di panggung 3D Beranda, seret untuk memutar, gunakan penggeser tampilan terurai, lalu klik komponen keamanan di bawah.": "Choose a defence layer on the 3D stage on the Home page, drag to rotate, use the exploded-view slider, then click a security component below.", "Materi Keamanan Siber": "Cyber Security Materials", "Pengantar": "Introduction", "Etika Digital": "Digital Ethics", "Ancaman": "Threats", "Jaringan": "Network", "Insiden": "Incidents", "Simulasi Pertahanan": "Defence Simulation", "Firewall MikroTik": "MikroTik Firewall", "Hardening Server Linux": "Linux Server Hardening", "Tangani Insiden Seperti Tim Keamanan": "Handle Incidents Like a Security Team", "Kuis Keamanan Siber": "Cyber Security Quiz", "Kuis": "Quiz", "Lab Cyber Security • cakbudi.my.id • Budi Santosa, S.T. — Guru Informatika SMK Negeri 12 Surabaya • Untuk Siswa SMK": "Cyber Security Lab • cakbudi.my.id • Budi Santosa, S.T. — Informatics Teacher, SMK Negeri 12 Surabaya • For Vocational Students", "SERTIFIKAT LAB CYBER SECURITY": "CYBER SECURITY LAB CERTIFICATE", "Telah menyelesaikan Kuis Keamanan Siber dengan nilai": "Has completed the Cyber Security Quiz with a score of", "Gerbang penjaga jaringan: menyaring lalu lintas masuk dan keluar berdasarkan aturan. Tolak yang tidak perlu, izinkan hanya layanan yang memang dipakai.": "The network gatekeeper: filters incoming and outgoing traffic by rules. Deny what is unnecessary, allow only services actually used.", "Autentikasi Multifaktor (MFA)": "Multi-Factor Authentication (MFA)", "Lapisan kedua setelah kata sandi: kode aplikasi autentikator, sidik jari, atau kunci keamanan. Akun tetap aman walau kata sandi bocor.": "A second layer after the password: authenticator app code, fingerprint, or security key. The account stays safe even if the password leaks.", "Kata Sandi Kuat": "Strong Passwords", "Panjang, unik tiap akun, tidak memakai tanggal lahir. Gunakan pengelola kata sandi dan jangan pernah membagikannya.": "Long, unique per account, never a birth date. Use a password manager and never share it.", "Waspada Phishing": "Beware of Phishing", "Periksa pengirim, alamat tautan, dan rasa urgensi. Terapkan S.T.O.P.: Stop, Think, Observe, Proceed with caution sebelum klik.": "Check the sender, link address, and urgency. Apply S.T.O.P. before clicking.", "Cadangan Data (Backup)": "Data Backup", "Simpan salinan data penting terpisah dari perangkat utama, uji pemulihannya. Cadangan adalah penyelamat saat ransomware menyerang.": "Keep copies of important data separate from the main device and test restoration. Backups save you from ransomware.", "Terowongan terenkripsi untuk akses jarak jauh dan Wi-Fi publik, agar data tidak mudah disadap di tengah jalan.": "An encrypted tunnel for remote access and public Wi-Fi, so data is not easily intercepted.", "Wi-Fi Aman": "Secure Wi-Fi", "Ganti kata sandi bawaan router, pakai WPA2/WPA3, kata sandi Wi-Fi kuat, dan pisahkan jaringan tamu dari jaringan utama.": "Change the router default password, use WPA2/WPA3, a strong Wi-Fi password, and separate guest from main network.", "Log & Pemantauan": "Logs & Monitoring", "Catatan aktivitas membantu mendeteksi serangan sejak dini dan menelusuri penyebab insiden setelah kejadian.": "Activity logs help detect attacks early and trace incident causes afterwards.", "Apa Itu Keamanan Siber": "What Is Cyber Security", "Melindungi sistem, jaringan, dan data dari serangan digital. Tiga pilarnya: kerahasiaan, integritas, dan ketersediaan (CIA).": "Protecting systems, networks, and data from digital attacks. Its three pillars: confidentiality, integrity, availability (CIA).", "Ancaman Digital": "Digital Threats", "Malware, ransomware, phishing, dan serangan kata sandi. Kenali tanda-tandanya sebelum menjadi korban.": "Malware, ransomware, phishing, and password attacks. Recognise the signs before becoming a victim.", "Etika Digital & Budaya Keamanan": "Digital Ethics & Security Culture", "Bijak bermedia sosial, jaga data pribadi warga sekolah, dan bangun budaya sadar keamanan di satuan pendidikan.": "Be wise on social media, protect school members’ personal data, and build a security-aware culture.", "Jejak Digital & Data Pribadi": "Digital Footprint & Personal Data", "Apa yang diunggah sulit dihapus. Batasi data pribadi yang dibagikan dan atur privasi akun.": "What is uploaded is hard to erase. Limit shared personal data and set account privacy.", "Manipulasi psikologis agar korban menyerahkan akses atau data. Waspadai rasa takut, urgensi, dan iming-iming hadiah.": "Psychological manipulation to make victims hand over access or data. Beware fear, urgency, and prize bait.", "Stop, Think, Observe, Proceed: berhenti, pikir, amati pengirim dan tautan, baru lanjutkan dengan hati-hati.": "Stop, Think, Observe, Proceed: pause, think, examine sender and link, then proceed carefully.", "MFA: Autentikasi Multifaktor": "MFA: Multi-Factor Authentication", "Tambahkan lapisan kedua pada akun penting: aplikasi autentikator, biometrik, atau kunci keamanan.": "Add a second layer to important accounts: authenticator app, biometrics, or security key.", "Hardening OS & Server": "OS & Server Hardening", "Perbarui sistem, matikan layanan tak perlu, batasi hak akses, ganti kata sandi bawaan, aktifkan firewall.": "Update the system, disable unneeded services, limit access rights, change default passwords, enable the firewall.", "Kata Sandi & Hak Akses": "Passwords & Access Rights", "Kata sandi panjang dan unik, prinsip hak akses minimum, dan tinjau akun yang tidak lagi dipakai.": "Long unique passwords, least-privilege principle, and review unused accounts.", "Aturan saring lalu lintas: tolak dari luar yang tidak perlu, izinkan layanan resmi saja, catat log-nya.": "Traffic filtering rules: deny unneeded outside access, allow official services only, log everything.", "Wi-Fi & VPN Aman": "Secure Wi-Fi & VPN", "WPA2/WPA3, kata sandi router diganti, jaringan tamu terpisah, dan VPN untuk akses jarak jauh.": "WPA2/WPA3, changed router password, separate guest network, and VPN for remote access.", "Penanganan Insiden & Pemulihan": "Incident Handling & Recovery", "Deteksi, isolasi, analisis, pemulihan dari cadangan bersih, lalu evaluasi dan laporan insiden.": "Detect, isolate, analyse, recover from clean backups, then evaluate and report the incident.", "Tugas Firewall MikroTik: beri identitas LAB-CYBER, tambah IP 192.168.20.1/24 di ether2, tolak akses WinBox dari luar, lalu lihat aturan firewall.": "MikroTik Firewall task: set identity LAB-CYBER, add IP 192.168.20.1/24 on ether2, deny outside WinBox access, then view firewall rules.", "Akses WinBox dari luar ditolak. Firewall aktif.": "Outside WinBox access denied. Firewall active.", "Selesai. Firewall dasar benar.": "Done. Basic firewall is correct.", "Tugas Hardening Server Linux: perbarui paket, izinkan SSH, aktifkan firewall UFW, lalu periksa status firewall.": "Linux Server Hardening task: update packages, enable UFW firewall, allow SSH, then check firewall status.", "Daftar paket diperbarui.": "Package list updated.", "Firewall UFW aktif.": "UFW firewall active.", "Akses SSH diizinkan.": "SSH access allowed.", "Selesai. Server lebih aman.": "Done. The server is more secure."});
+Object.assign(langDict,{"Lab Cyber Security — cakbudi.my.id": "Cyber Security Lab — cakbudi.my.id", "LAB VIRTUAL KEAMANAN SIBER": "CYBER SECURITY VIRTUAL LAB", "Kenali Ancaman.": "Know the Threats.", "Lindungi Data.": "Protect the Data.", "Amankan Data.": "Secure Your Data.", "Belajar keamanan siber dari materi kemarin: pengantar keamanan siber, etika digital, social engineering, autentikasi multifaktor (MFA), hardening server, firewall, Wi-Fi, VPN, serta penanganan insiden dan pemulihan data.": "Learn cyber security: introduction, digital ethics, social engineering, multi-factor authentication (MFA), server hardening, firewall, Wi-Fi, VPN, incident handling and data recovery.", "Latihan Kuis": "Quiz Practice", "Wi-Fi / VPN": "Wi-Fi / VPN", "Server Aman": "Secure Server", "Lihat lapisan pertahanan": "See the defence layers", "Putar tembok api berapi dengan perisai, gembok VPN dengan cincin enkripsi, dan brankas data server. Pisahkan komponen dan pelajari fungsi tiap lapisan keamanan.": "Rotate the flaming firewall with its shield, the VPN padlock with encryption rings, and the server data vault. Separate the components and learn each security layer.", "Amankan akun": "Secure your accounts", "Kata sandi kuat, autentikasi multifaktor, dan waspada social engineering serta phishing.": "Strong passwords, multi-factor authentication, and awareness of social engineering and phishing.", "Tangani insiden": "Handle incidents", "Kenali tanda serangan, isolasi perangkat, laporkan, pulihkan data dari cadangan, lalu evaluasi.": "Recognise attack signs, isolate the device, report, restore data from backup, then evaluate.", "Lab Keamanan Siber 3D": "3D Cyber Security Lab", "Pilih lapisan pertahanan di panggung 3D Beranda, seret untuk memutar, gunakan penggeser tampilan terurai, lalu klik komponen keamanan di bawah.": "Choose a defence layer on the 3D stage on the Home page, drag to rotate, use the exploded-view slider, then click a security component below.", "Materi Keamanan Siber": "Cyber Security Materials", "Pengantar": "Introduction", "Etika Digital": "Digital Ethics", "Ancaman": "Threats", "Jaringan": "Network", "Insiden": "Incidents", "Simulasi Pertahanan": "Defence Simulation", "Firewall MikroTik": "MikroTik Firewall", "Hardening Server Linux": "Linux Server Hardening", "Tangani Insiden Seperti Tim Keamanan": "Handle Incidents Like a Security Team", "Kuis Keamanan Siber": "Cyber Security Quiz", "Kuis": "Quiz", "Lab Cyber Security • cakbudi.my.id • Budi Santosa, S.T. — Guru Informatika SMK Negeri 12 Surabaya • Untuk Siswa SMK": "Cyber Security Lab • cakbudi.my.id • Budi Santosa, S.T. — Informatics Teacher, SMK Negeri 12 Surabaya • For Vocational Students", "SERTIFIKAT LAB CYBER SECURITY": "CYBER SECURITY LAB CERTIFICATE", "Telah menyelesaikan Kuis Keamanan Siber dengan nilai": "Has completed the Cyber Security Quiz with a score of", "Gerbang penjaga jaringan: menyaring lalu lintas masuk dan keluar berdasarkan aturan. Tolak yang tidak perlu, izinkan hanya layanan yang memang dipakai.": "The network gatekeeper: filters incoming and outgoing traffic by rules. Deny what is unnecessary, allow only services actually used.", "Autentikasi Multifaktor (MFA)": "Multi-Factor Authentication (MFA)", "Lapisan kedua setelah kata sandi: kode aplikasi autentikator, sidik jari, atau kunci keamanan. Akun tetap aman walau kata sandi bocor.": "A second layer after the password: authenticator app code, fingerprint, or security key. The account stays safe even if the password leaks.", "Kata Sandi Kuat": "Strong Passwords", "Panjang, unik tiap akun, tidak memakai tanggal lahir. Gunakan pengelola kata sandi dan jangan pernah membagikannya.": "Long, unique per account, never a birth date. Use a password manager and never share it.", "Waspada Phishing": "Beware of Phishing", "Periksa pengirim, alamat tautan, dan rasa urgensi. Terapkan S.T.O.P.: Stop, Think, Observe, Proceed with caution sebelum klik.": "Check the sender, link address, and urgency. Apply S.T.O.P. before clicking.", "Cadangan Data (Backup)": "Data Backup", "Simpan salinan data penting terpisah dari perangkat utama, uji pemulihannya. Cadangan adalah penyelamat saat ransomware menyerang.": "Keep copies of important data separate from the main device and test restoration. Backups save you from ransomware.", "Terowongan terenkripsi untuk akses jarak jauh dan Wi-Fi publik, agar data tidak mudah disadap di tengah jalan.": "An encrypted tunnel for remote access and public Wi-Fi, so data is not easily intercepted.", "Wi-Fi Aman": "Secure Wi-Fi", "Ganti kata sandi bawaan router, pakai WPA2/WPA3, kata sandi Wi-Fi kuat, dan pisahkan jaringan tamu dari jaringan utama.": "Change the router default password, use WPA2/WPA3, a strong Wi-Fi password, and separate guest from main network.", "Log & Pemantauan": "Logs & Monitoring", "Catatan aktivitas membantu mendeteksi serangan sejak dini dan menelusuri penyebab insiden setelah kejadian.": "Activity logs help detect attacks early and trace incident causes afterwards.", "Apa Itu Keamanan Siber": "What Is Cyber Security", "Melindungi sistem, jaringan, dan data dari serangan digital. Tiga pilarnya: kerahasiaan, integritas, dan ketersediaan (CIA).": "Protecting systems, networks, and data from digital attacks. Its three pillars: confidentiality, integrity, availability (CIA).", "Ancaman Digital": "Digital Threats", "Malware, ransomware, phishing, dan serangan kata sandi. Kenali tanda-tandanya sebelum menjadi korban.": "Malware, ransomware, phishing, and password attacks. Recognise the signs before becoming a victim.", "Etika Digital & Budaya Keamanan": "Digital Ethics & Security Culture", "Bijak bermedia sosial, jaga data pribadi warga sekolah, dan bangun budaya sadar keamanan di satuan pendidikan.": "Be wise on social media, protect school members’ personal data, and build a security-aware culture.", "Jejak Digital & Data Pribadi": "Digital Footprint & Personal Data", "Apa yang diunggah sulit dihapus. Batasi data pribadi yang dibagikan dan atur privasi akun.": "What is uploaded is hard to erase. Limit shared personal data and set account privacy.", "Manipulasi psikologis agar korban menyerahkan akses atau data. Waspadai rasa takut, urgensi, dan iming-iming hadiah.": "Psychological manipulation to make victims hand over access or data. Beware fear, urgency, and prize bait.", "Stop, Think, Observe, Proceed: berhenti, pikir, amati pengirim dan tautan, baru lanjutkan dengan hati-hati.": "Stop, Think, Observe, Proceed: pause, think, examine sender and link, then proceed carefully.", "MFA: Autentikasi Multifaktor": "MFA: Multi-Factor Authentication", "Tambahkan lapisan kedua pada akun penting: aplikasi autentikator, biometrik, atau kunci keamanan.": "Add a second layer to important accounts: authenticator app, biometrics, or security key.", "Hardening OS & Server": "OS & Server Hardening", "Perbarui sistem, matikan layanan tak perlu, batasi hak akses, ganti kata sandi bawaan, aktifkan firewall.": "Update the system, disable unneeded services, limit access rights, change default passwords, enable the firewall.", "Kata Sandi & Hak Akses": "Passwords & Access Rights", "Kata sandi panjang dan unik, prinsip hak akses minimum, dan tinjau akun yang tidak lagi dipakai.": "Long unique passwords, least-privilege principle, and review unused accounts.", "Aturan saring lalu lintas: tolak dari luar yang tidak perlu, izinkan layanan resmi saja, catat log-nya.": "Traffic filtering rules: deny unneeded outside access, allow official services only, log everything.", "Wi-Fi & VPN Aman": "Secure Wi-Fi & VPN", "WPA2/WPA3, kata sandi router diganti, jaringan tamu terpisah, dan VPN untuk akses jarak jauh.": "WPA2/WPA3, changed router password, separate guest network, and VPN for remote access.", "Penanganan Insiden & Pemulihan": "Incident Handling & Recovery", "Deteksi, isolasi, analisis, pemulihan dari cadangan bersih, lalu evaluasi dan laporan insiden.": "Detect, isolate, analyse, recover from clean backups, then evaluate and report the incident.", "Tugas Firewall MikroTik: beri identitas LAB-CYBER, tambah IP 192.168.20.1/24 di ether2, tolak akses WinBox dari luar, lalu lihat aturan firewall.": "MikroTik Firewall task: set identity LAB-CYBER, add IP 192.168.20.1/24 on ether2, deny outside WinBox access, then view firewall rules.", "Akses WinBox dari luar ditolak. Firewall aktif.": "Outside WinBox access denied. Firewall active.", "Selesai. Firewall dasar benar.": "Done. Basic firewall is correct.", "Tugas Hardening Server Linux: perbarui paket, izinkan SSH, aktifkan firewall UFW, lalu periksa status firewall.": "Linux Server Hardening task: update packages, enable UFW firewall, allow SSH, then check firewall status.", "Daftar paket diperbarui.": "Package list updated.", "Firewall UFW aktif.": "UFW firewall active.", "Akses SSH diizinkan.": "SSH access allowed.", "Selesai. Server lebih aman.": "Done. The server is more secure."});
 Object.assign(langDict,{"Guru menerima email mengaku dari bank, meminta klik tautan dan memasukkan kata sandi hari ini juga. Langkah pertama?": "A teacher receives an email claiming to be from a bank, asking to click a link and enter a password today. First step?", "Klik tautan dan login cepat": "Click the link and log in quickly", "Berhenti, periksa pengirim dan tautan, jangan masukkan kata sandi": "Stop, check sender and link, do not enter the password", "Balas email meminta bukti": "Reply asking for proof", "Itu ciri phishing: urgensi dan permintaan kata sandi. Terapkan S.T.O.P. dan laporkan.": "That is phishing: urgency plus a password request. Apply S.T.O.P. and report it.", "Komputer lab tiba-tiba berkasnya terenkripsi dan muncul permintaan tebusan. Langkah pertama?": "Lab computer files are suddenly encrypted with a ransom demand. First step?", "Bayar tebusan agar cepat selesai": "Pay the ransom to finish quickly", "Putuskan dari jaringan, jangan matikan bukti, laporkan ke penanggung jawab": "Disconnect from the network, preserve evidence, report to the person in charge", "Hapus semua berkas": "Delete all files", "Itu ransomware. Isolasi perangkat dari jaringan, laporkan, pulihkan dari cadangan bersih.": "That is ransomware. Isolate the device, report, restore from clean backups.", "Siswa memakai Wi-Fi kafe gratis untuk membuka akun sekolah tanpa VPN. Risiko utamanya?": "A student uses free cafe Wi-Fi to open a school account without VPN. Main risk?", "Tidak ada risiko": "No risk", "Data bisa disadap di jaringan publik": "Data can be intercepted on a public network", "Baterai cepat habis": "Battery drains fast", "Wi-Fi publik rawan penyadapan. Gunakan VPN dan pastikan situs memakai HTTPS.": "Public Wi-Fi is prone to interception. Use a VPN and ensure HTTPS.", "Tiga pilar keamanan siber (CIA) adalah...": "The three pillars of cyber security (CIA) are...", "Kerahasiaan, integritas, ketersediaan": "Confidentiality, integrity, availability", "Cepat, indah, aman": "Fast, beautiful, safe", "Komputer, internet, aplikasi": "Computer, internet, applications", "Phishing adalah...": "Phishing is...", "Memancing ikan": "Fishing", "Penipuan menyamar untuk mencuri data/kata sandi": "Impersonation fraud to steal data/passwords", "Mempercepat Wi-Fi": "Speeding up Wi-Fi", "Cadangan data": "Data backup", "MFA membuat akun lebih aman karena...": "MFA makes accounts safer because...", "Kata sandi jadi pendek": "Passwords become shorter", "Ada lapisan verifikasi kedua selain kata sandi": "There is a second verification layer besides the password", "Tidak perlu kata sandi": "No password needed", "Akun tidak bisa dibuka": "The account cannot be opened", "Kata sandi yang baik adalah...": "A good password is...", "Tanggal lahir": "Birth date", "Panjang, unik, dan tidak dipakai ulang": "Long, unique, and not reused", "Nama sekolah": "School name", "Social engineering memanfaatkan...": "Social engineering exploits...", "Kelemahan kabel": "Cable weakness", "Manipulasi psikologis manusia": "Human psychological manipulation", "Kecepatan CPU": "CPU speed", "Sinyal Wi-Fi": "Wi-Fi signal", "Hardening server berarti...": "Server hardening means...", "Menambah RAM": "Adding RAM", "Memperkuat keamanan: update, batasi akses, matikan layanan tak perlu": "Strengthening security: update, limit access, disable unneeded services", "Mengganti casing": "Changing the case", "Mempercepat booting saja": "Only speeding up booting", "Fungsi firewall adalah...": "The function of a firewall is...", "Menyaring lalu lintas jaringan berdasarkan aturan": "Filtering network traffic by rules", "Menyimpan berkas": "Storing files", "Memperkuat sinyal": "Boosting signal", "Mengisi baterai": "Charging battery", "Saat ransomware menyerang, langkah pertama yang benar...": "When ransomware attacks, the correct first step is...", "Membayar tebusan": "Paying the ransom", "Mengisolasi perangkat dari jaringan dan melapor": "Isolating the device from the network and reporting", "Mengabaikan": "Ignoring it", "Membagikan ke media sosial": "Sharing it on social media", "VPN berguna untuk...": "A VPN is useful for...", "Mengenkripsi koneksi, terutama di Wi-Fi publik": "Encrypting connections, especially on public Wi-Fi", "Menambah kuota": "Adding data quota", "Mempercepat printer": "Speeding up printers", "Menghapus virus": "Removing viruses", "Cadangan data yang baik adalah...": "A good data backup is...", "Di folder yang sama": "In the same folder", "Salinan terpisah dan pernah diuji pemulihannya": "A separate copy with tested restoration", "Tidak perlu cadangan": "No backup needed", "Hanya di flashdisk yang selalu terpasang": "Only on an always-plugged flash drive"});
 
 Object.assign(langDict,{
