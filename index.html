@@ -29,6 +29,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 .q{margin:18px 0;padding:18px;background:#0a1830;border:1px solid #1e3a5f;border-radius:14px}.q label{display:block;font-weight:400;margin:8px 0}.q input{width:auto}
 .stat{font-size:34px;font-weight:900;color:#38bdf8}footer{border-top:1px solid #1e3a5f;padding:24px;text-align:center;color:#93a9c9}
 .cert{border:3px double #f59e0b;background:#fff;color:#172554;border-radius:18px;padding:34px;text-align:center}
+.lang-switch{display:flex;gap:4px;background:#07111f;border:1px solid #2b4c78;border-radius:999px;padding:4px}.lang-switch button{border:0;border-radius:999px;padding:7px 12px;background:transparent;color:#a9bedd;cursor:pointer;font-weight:800}.lang-switch button.active{background:#f97316;color:#fff}
 @media(max-width:850px){.hero{grid-template-columns:1fr}#sceneWrap{height:420px}.menu{margin-left:0}}
 </style>
 </head>
@@ -43,6 +44,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 <button onclick="showView('trouble')">Pemecahan Masalah</button>
 <button onclick="showView('kuis')">Kuis UKK</button>
 <button onclick="showView('sertifikat')">Sertifikat</button>
+<div class="lang-switch" role="group" aria-label="Pilihan bahasa / Language"><button id="langId" onclick="setLanguage('id')">Indonesia</button><button id="langEn" onclick="setLanguage('en')">English</button></div>
 <button class="btn orange" onclick="showView('masuk')" id="authBtn">Masuk</button>
 </nav></div></header>
 <main>
@@ -424,6 +426,270 @@ function toggleRotate(){
   autoRotate=!autoRotate;
   document.getElementById('rotateBtn').textContent='Putar otomatis: '+(autoRotate?'hidup':'mati');
 }
+
+/* ===== Pilihan bahasa / Language toggle (ID / EN) ===== */
+let currentLang=localStorage.getItem('lab3d_lang')||'id';
+if(currentLang!=='en')currentLang='id';
+const langPatterns=[
+  [/^Halo, /,'Hello, '],
+  [/^Masuk sebagai (.+) \((.+)\)\. Nilai terakhir: (\d+)$/,'Signed in as $1 ($2). Last score: $3'],
+  [/Langkah (\d+) dari (\d+)/g,'Step $1 of $2'],
+  [/Benar (\d+) dari (\d+)\./,'$1 correct out of $2.'],
+  [/^Nilai: /,'Score: '],
+  [/Nilai terakhir (\d+)\. Minimal 70 untuk sertifikat\./,'Your last score is $1. A minimum of 70 is required for a certificate.'],
+  [/Sertifikat dibuat\. Simpan kode /,'Certificate created. Save this code: '],
+  [/^Sah: /,'Valid: '],
+  [/, nilai /g,', score '],
+  [/, tanggal /g,', date '],
+  [/^Gagal: /,'Failed: '],
+  [/^Kasus (\d+)$/,'Case $1']
+];
+const langDict={
+'Simulasi LAB 3D TKJ — cakbudi.my.id':'3D TKJ Lab Simulation — cakbudi.my.id',
+'LAB VIRTUAL TKJ':'TKJ VIRTUAL LAB',
+'Kenali Perangkat.':'Explore Hardware.',
+'Pahami Teknologi.':'Understand Technology.',
+'Kuasai TI.':'Master IT.',
+'Belajar perangkat jaringan dalam 3D, latihan konfigurasi MikroTik dan Cisco, pemecahan masalah seperti teknisi, persiapan MTCNA, CCNA, LPIC-1, dan UKK TKJ.':'Learn network devices in 3D, practise MikroTik and Cisco configuration, troubleshoot like a technician, and prepare for MTCNA, CCNA, LPIC-1, and the TKJ UKK exam.',
+'Mulai Lab 3D':'Start 3D Lab',
+'Latihan UKK':'UKK Practice',
+'Mode tamu: semua simulasi bisa dicoba. Masuk untuk menyimpan nilai dan sertifikat.':'Guest mode: try every simulation. Sign in to save your scores and certificates.',
+'Seret untuk memutar • roda tetikus untuk memperbesar':'Drag to rotate • mouse wheel to zoom',
+'Router MikroTik':'MikroTik Router',
+'Putar otomatis: mati':'Auto-rotate: off',
+'Putar otomatis: hidup':'Auto-rotate: on',
+'Tampilan terurai / pisahkan komponen':'Exploded view / separate the components',
+'Lihat cara kerjanya':'See how it works',
+'Putar router, switch, dan server. Pisahkan komponen dan pelajari fungsi tiap bagian.':'Rotate the router, switch, and server. Separate the components and learn what each part does.',
+'Bangun jaringan':'Build a network',
+'Latihan perintah MikroTik RouterOS dan Cisco IOS dengan pemeriksaan jawaban.':'Practise MikroTik RouterOS and Cisco IOS commands with answer checking.',
+'Siap ujian':'Exam ready',
+'Kuis jaringan, Linux, dan pemecahan masalah dengan nilai dan pembahasan.':'Networking, Linux, and troubleshooting quizzes with scores and explanations.',
+'Sertifikat terverifikasi':'Verifiable certificate',
+'Nilai minimal 70 dapat membuat sertifikat berkode yang bisa diperiksa.':'Score at least 70 to create a coded certificate that can be verified.',
+'Lab Perangkat Keras 3D':'3D Hardware Lab',
+'Pilih perangkat di panggung 3D Beranda, seret untuk memutar, gunakan penggeser tampilan terurai, lalu klik komponen di bawah.':'Choose a device on the 3D stage on the Home page, drag to rotate it, use the exploded-view slider, then click a component below.',
+'Buka panggung 3D':'Open 3D stage',
+'Pilih komponen':'Select a component',
+'Penjelasan fungsi komponen akan tampil di sini.':'An explanation of the component will appear here.',
+'Klik untuk penjelasan':'Click for explanation',
+'Gambar komponen':'Component image',
+'Materi Sertifikasi & UKK':'Certification & UKK Materials',
+'Simulasi Konfigurasi':'Configuration Simulation',
+'Ketik perintah lalu Enter':'Type a command, then press Enter',
+'Pemecahan Masalah Seperti Teknisi':'Troubleshooting Like a Technician',
+'Kuis UKK TKJ':'TKJ UKK Quiz',
+'10 soal. Nilai minimal 70 untuk sertifikat.':'10 questions. Minimum score 70 for a certificate.',
+'Kumpulkan Jawaban':'Submit Answers',
+'Buat sertifikat':'Create a certificate',
+'Nama lengkap':'Full name',
+'Nama siswa':'Student name',
+'Buat Sertifikat':'Create Certificate',
+'Selesaikan kuis dengan nilai minimal 70 terlebih dahulu.':'Complete the quiz with a score of at least 70 first.',
+'Verifikasi sertifikat':'Verify a certificate',
+'Kode sertifikat':'Certificate code',
+'Periksa Kode':'Check Code',
+'Masuk / Daftar':'Sign In / Register',
+'Isi config.js dengan URL dan anon key Supabase akun baru untuk masuk daring. Jika kosong, mode peraga tersimpan di browser ini.':'Fill in config.js with the new Supabase account URL and anon key for online sign-in. If left empty, demo mode is stored in this browser.',
+'Masuk daring Supabase aktif.':'Supabase online sign-in is active.',
+'Minimal 6 karakter':'At least 6 characters',
+'Kata sandi':'Password',
+'Dibuat untuk pembelajaran TKJ':'Made for TKJ learning',
+'Beranda':'Home',
+'Materi':'Materials',
+'Pemecahan Masalah':'Troubleshooting',
+'Kuis UKK':'UKK Quiz',
+'Sertifikat':'Certificate',
+'Simulasi':'Simulation',
+'Perangkat':'Device',
+'Perintah':'Command',
+'Jalankan':'Run',
+'Petunjuk':'Hint',
+'Ulangi':'Reset',
+'Semua':'All',
+'Nama':'Name',
+'Daftar':'Register',
+'Keluar':'Sign Out',
+'Masuk':'Sign In',
+/* Komponen */
+'Otak perangkat. Memproses routing, firewall, DHCP, dan layanan jaringan.':'The brain of the device. It processes routing, firewall, DHCP, and network services.',
+'Memori kerja sementara untuk tabel routing, koneksi aktif, dan proses sistem.':'Temporary working memory for routing tables, active connections, and system processes.',
+'Memori Flash / Penyimpanan':'Flash Memory / Storage',
+'Menyimpan RouterOS/IOS, konfigurasi, cadangan, dan berkas sistem.':'Stores RouterOS/IOS, configuration, backups, and system files.',
+'Port Ethernet':'Ethernet Port',
+'Menghubungkan kabel UTP. Periksa kecepatan link, duplex, dan lampu indikator.':'Connects a UTP cable. Check the link speed, duplex, and indicator lights.',
+'Slot modul fiber optik untuk uplink jarak jauh dan kecepatan tinggi.':'Slot for a fibre-optic module for long-distance, high-speed uplinks.',
+'Antena Wi-Fi':'Wi-Fi Antenna',
+'Memancarkan dan menerima sinyal radio. Posisi antena memengaruhi cakupan.':'Transmits and receives radio signals. Antenna position affects coverage.',
+'Catu Daya':'Power Supply',
+'Mengubah listrik menjadi tegangan kerja perangkat. Gunakan adaptor sesuai spesifikasi.':'Converts mains electricity to the device operating voltage. Use an adapter that matches the specification.',
+'Pendingin (Heatsink)':'Heatsink',
+'Membuang panas CPU agar perangkat stabil saat beban tinggi.':'Dissipates CPU heat so the device stays stable under heavy load.',
+/* Materi */
+'RouterOS Dasar':'RouterOS Basics',
+'WinBox, identitas, pengguna, cadangan, pemutakhiran, dan atur ulang konfigurasi.':'WinBox, identity, users, backup, updates, and configuration reset.',
+'Server/klien DHCP, masquerade, penerusan porta, dan tembok api dasar.':'DHCP server/client, masquerade, port forwarding, and basic firewall.',
+'Nirkabel':'Wireless',
+'Mode AP/stasiun, SSID, profil keamanan, dan pemindaian frekuensi.':'AP/station mode, SSID, security profiles, and frequency scanning.',
+'Lapisan jaringan, enkapsulasi, IPv4, IPv6, dan pembagian subnet.':'Network layers, encapsulation, IPv4, IPv6, and subnetting.',
+'Membuat VLAN, porta akses, trunk 802.1Q, dan perutean antar-VLAN.':'Creating VLANs, access ports, 802.1Q trunks, and inter-VLAN routing.',
+'Tetangga, area, biaya, dan verifikasi tabel perutean.':'Neighbours, areas, cost, and routing-table verification.',
+'Baris Perintah Linux':'Linux Command Line',
+'Berkas, izin akses, proses, paket, dan shell dasar.':'Files, permissions, processes, packages, and basic shell.',
+'Booting & Layanan':'Booting & Services',
+'BIOS/UEFI, bootloader, systemd, catatan log, dan pemecahan masalah booting.':'BIOS/UEFI, bootloader, systemd, logs, and boot troubleshooting.',
+'Instalasi LAN':'LAN Installation',
+'Kabel UTP, crimping, pengujian alat uji, dan dokumentasi topologi.':'UTP cable, crimping, tester checks, and topology documentation.',
+'Server Linux':'Linux Server',
+'IP statis, SSH, web server, DNS, dan DHCP server.':'Static IP, SSH, web server, DNS, and DHCP server.',
+'Keamanan Jaringan':'Network Security',
+'Kata sandi kuat, tembok api, pemutakhiran, cadangan, dan hak akses.':'Strong passwords, firewall, updates, backups, and access rights.',
+'Metode OSI, ping, traceroute, cek kabel, IP, gerbang jaringan, dan DNS.':'OSI method, ping, traceroute, and checking cables, IP, gateway, and DNS.',
+/* CLI */
+'Tugas MikroTik: beri identitas LAB-TKJ, tambah IP 192.168.10.1/24 di ether2, buat kumpulan alamat DHCP secara sederhana, lalu lihat IP.':'MikroTik task: set the identity to LAB-TKJ, add IP 192.168.10.1/24 on ether2, create a simple DHCP address pool, then view the IP.',
+'Identitas berhasil diubah.':'Identity changed successfully.',
+'IP ether2 ditambahkan.':'ether2 IP address added.',
+'Kumpulan alamat DHCP dibuat.':'DHCP address pool created.',
+'Selesai. Konfigurasi dasar benar.':'Done. Basic configuration is correct.',
+'Tugas Cisco: masuk mode EXEC istimewa, terminal konfigurasi, nama host SW-LAB, buat VLAN 10, simpan konfigurasi.':'Cisco task: enter privileged EXEC mode, configuration terminal, hostname SW-LAB, create VLAN 10, and save the configuration.',
+'VLAN 10 dibuat.':'VLAN 10 created.',
+'Menyimpan konfigurasi...':'Saving configuration...',
+'Selamat datang di simulasi CLI.':'Welcome to the CLI simulation.',
+'Ketik perintah pertama.':'Type the first command.',
+'Semua langkah selesai. Kerja bagus!':'All steps complete. Great job!',
+'Perintah belum tepat. Klik Petunjuk bila perlu.':'That command is not correct yet. Click Hint if needed.',
+'Petunjuk perintah:':'Hint command:',
+'Sudah selesai.':'Already complete.',
+'Benar.':'Correct.',
+'Selesai.':'Done.',
+/* Pemecahan masalah */
+'Semua PC tidak bisa internet, tetapi bisa ping gerbang jaringan. Langkah pertama?':'No PC can reach the internet, but they can ping the gateway. What is the first step?',
+'Cek DNS dan perutean/NAT di router':'Check DNS and routing/NAT on the router',
+'Ganti semua kabel':'Replace all the cables',
+'Pasang ulang PC':'Reinstall the PCs',
+'Ping gerbang jaringan berhasil berarti LAN lokal jalan. Periksa DNS, rute bawaan, dan NAT.':'A successful gateway ping means the local LAN works. Check DNS, the default route, and NAT.',
+'Satu PC tidak dapat IP dari DHCP, PC lain normal.':'One PC does not get an IP from DHCP, the others are normal.',
+'Cek kabel, port switch, dan DHCP client PC itu':'Check that PC’s cable, switch port, and DHCP client',
+'Mulai ulang server sekolah':'Restart the school server',
+'Ganti IP gateway':'Change the gateway IP',
+'Masalah satu perangkat: periksa fisik dan konfigurasi klien terlebih dahulu.':'A single-device problem: check the physical connection and client configuration first.',
+'Wi-Fi terlihat tetapi selalu gagal tersambung.':'The Wi-Fi is visible but always fails to connect.',
+'Cek kata sandi/profil keamanan dan jarak sinyal':'Check the password/security profile and signal distance',
+'Hapus semua VLAN':'Delete all VLANs',
+'Matikan DHCP':'Turn off DHCP',
+'Periksa pengesahan, mode keamanan, dan kualitas sinyal.':'Check authentication, security mode, and signal quality.',
+'Belum tepat.':'Not quite.',
+/* Kuis */
+'Alamat IP privat kelas C yang umum untuk LAN adalah...':'A common Class C private IP address for a LAN is...',
+'Perintah Linux melihat alamat IP adalah...':'The Linux command to view IP addresses is...',
+'Fungsi DHCP adalah...':'The function of DHCP is...',
+'Memberi IP otomatis':'Assign IP addresses automatically',
+'Memperkuat Wi-Fi':'Boost Wi-Fi',
+'Menyimpan file':'Store files',
+'Mengenkripsi kabel':'Encrypt cables',
+'VLAN digunakan untuk...':'A VLAN is used to...',
+'Memisahkan broadcast domain':'Separate broadcast domains',
+'Menambah RAM':'Add RAM',
+'Mempercepat CPU':'Speed up the CPU',
+'Mengganti kabel':'Replace cables',
+'Port HTTPS adalah...':'The HTTPS port is...',
+'NAT masquerade berfungsi...':'NAT masquerade functions to...',
+'Mengubah IP privat ke IP publik':'Translate private IPs to a public IP',
+'Membuat VLAN':'Create VLANs',
+'Menghapus routing':'Delete routing',
+'Mengatur password':'Set passwords',
+'Kabel UTP Cat5e mendukung kecepatan hingga...':'Cat5e UTP cable supports speeds up to...',
+'Perintah Cisco masuk mode EXEC istimewa adalah...':'The Cisco command to enter privileged EXEC mode is...',
+'DNS menerjemahkan...':'DNS translates...',
+'Nama domain ke IP':'Domain names to IP addresses',
+'IP ke MAC saja':'IP to MAC only',
+'File ke folder':'Files to folders',
+'Sinyal ke listrik':'Signals to electricity',
+'Langkah pemecahan masalah pertama saat link mati adalah...':'The first troubleshooting step when a link is down is...',
+'Cek kabel dan lampu port':'Check the cable and port lights',
+'Install ulang OS':'Reinstall the OS',
+'Ganti router':'Replace the router',
+'Hapus DNS':'Delete DNS',
+'Lulus, silakan buat sertifikat.':'Passed — please create your certificate.',
+'Belum lulus, pelajari materi lalu coba lagi.':'Not passed yet — study the materials and try again.',
+/* Masuk / sertifikat */
+'Isi email dan kata sandi minimal 6 karakter.':'Enter your email and a password of at least 6 characters.',
+'Pendaftaran berhasil. Jika diminta, cek email verifikasi lalu masuk.':'Registration successful. If asked, check your verification email, then sign in.',
+'Berhasil masuk.':'Signed in successfully.',
+'Email sudah terdaftar di mode peraga.':'That email is already registered in demo mode.',
+'Pendaftaran peraga berhasil, silakan masuk.':'Demo registration successful, please sign in.',
+'Email atau kata sandi peraga salah.':'Demo email or password is incorrect.',
+'Berhasil masuk mode peraga.':'Signed in to demo mode successfully.',
+'Sudah keluar.':'Signed out.',
+'Isi nama lengkap.':'Enter your full name.',
+'SERTIFIKAT SIMULASI LAB 3D TKJ':'3D TKJ LAB SIMULATION CERTIFICATE',
+'Diberikan kepada':'Presented to',
+'Telah menyelesaikan Kuis UKK TKJ dengan nilai':'Has completed the TKJ UKK Quiz with a score of',
+'Kode verifikasi:':'Verification code:',
+'Tanggal:':'Date:',
+'Kode tidak ditemukan di perangkat/database ini.':'Code not found on this device/database.',
+'Model 3D memerlukan koneksi internet untuk memuat Three.js.':'The 3D model needs an internet connection to load Three.js.'
+};
+const langEntries=Object.entries(langDict).sort((a,b)=>b[0].length-a[0].length);
+const origText=new WeakMap(),appliedText=new WeakMap(),origAttr=new WeakMap();
+function translateString(s){
+  let out=s;
+  langPatterns.forEach(p=>{out=out.replace(p[0],p[1])});
+  langEntries.forEach(e=>{if(out.indexOf(e[0])!==-1)out=out.split(e[0]).join(e[1])});
+  return out;
+}
+function processTextNode(node){
+  if(!node.parentElement||node.parentElement.closest('script,style'))return;
+  if(!origText.has(node)||(node.nodeValue!==appliedText.get(node)&&node.nodeValue!==origText.get(node))){
+    origText.set(node,node.nodeValue);
+  }
+  const orig=origText.get(node);
+  const next=currentLang==='en'?translateString(orig):orig;
+  if(node.nodeValue!==next)node.nodeValue=next;
+  appliedText.set(node,next);
+}
+function processAttrs(el){
+  ['placeholder','title','aria-label'].forEach(attr=>{
+    if(!el.hasAttribute||!el.hasAttribute(attr))return;
+    let store=origAttr.get(el);
+    if(!store){store={};origAttr.set(el,store)}
+    if(!(attr in store))store[attr]=el.getAttribute(attr);
+    const next=currentLang==='en'?translateString(store[attr]):store[attr];
+    if(el.getAttribute(attr)!==next)el.setAttribute(attr,next);
+  });
+}
+function processTree(root){
+  if(root.nodeType===3){processTextNode(root);return}
+  if(root.nodeType!==1)return;
+  processAttrs(root);
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+  let n;
+  while(n=walker.nextNode()){
+    if(n.nodeType===3)processTextNode(n);else processAttrs(n);
+  }
+}
+function setLanguage(lang){
+  currentLang=(lang==='en')?'en':'id';
+  localStorage.setItem('lab3d_lang',currentLang);
+  document.documentElement.lang=currentLang;
+  document.title=currentLang==='en'?'3D TKJ Lab Simulation — cakbudi.my.id':'Simulasi LAB 3D TKJ — cakbudi.my.id';
+  const meta=document.querySelector('meta[name="description"]');
+  if(meta)meta.setAttribute('content',currentLang==='en'
+    ?'3D TKJ virtual lab: network hardware, MikroTik, Cisco, Linux, troubleshooting, UKK practice and certificates.'
+    :'Lab virtual 3D TKJ: perangkat keras jaringan, MikroTik, Cisco, Linux, pemecahan masalah, latihan UKK dan sertifikat.');
+  const bi=document.getElementById('langId'),be=document.getElementById('langEn');
+  if(bi){bi.classList.toggle('active',currentLang==='id');bi.setAttribute('aria-pressed',currentLang==='id')}
+  if(be){be.classList.toggle('active',currentLang==='en');be.setAttribute('aria-pressed',currentLang==='en')}
+  processTree(document.body);
+}
+new MutationObserver(muts=>{
+  muts.forEach(m=>{
+    if(m.type==='characterData')processTextNode(m.target);
+    m.addedNodes&&m.addedNodes.forEach(processTree);
+  });
+}).observe(document.body,{childList:true,subtree:true,characterData:true});
+setLanguage(currentLang);
+
 refreshUser();
 initScene();
 </script>
