@@ -153,7 +153,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 <label>Nama</label><input id="authName" placeholder="Nama lengkap">
 <label>Email</label><input id="authEmail" type="email" placeholder="email@sekolah.sch.id">
 <label>Kata sandi</label><input id="authPass" type="password" placeholder="Minimal 6 karakter">
-<div class="row"><button class="btn orange" onclick="authAction('login')">Masuk</button><button class="btn" onclick="authAction('register')">Daftar</button><button class="btn red" onclick="logout()">Keluar</button></div>
+<div class="row"><button class="btn orange" onclick="authAction('login')">Masuk</button><button class="btn" onclick="authAction('register')">Daftar</button><button class="btn red" id="logoutBtn" style="display:none" onclick="logout()">Keluar</button></div>
 <p class="muted" id="authMsg"></p>
 </div>
 </section>
@@ -181,6 +181,7 @@ function showView(name){
   if(name==='home') setTimeout(resizeScene,50);
 }
 function refreshUser(){
+  document.getElementById('logoutBtn').style.display=currentUser?'':'none';
   document.getElementById('authBtn').textContent=currentUser?('Halo, '+currentUser.name):'Masuk';
   document.getElementById('userStatus').textContent=currentUser?('Masuk sebagai '+currentUser.name+' ('+currentUser.email+'). Nilai terakhir: '+lastScore):'Mode tamu: semua simulasi bisa dicoba. Masuk untuk menyimpan nilai dan sertifikat.';
 }
