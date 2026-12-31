@@ -30,6 +30,19 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 .stat{font-size:34px;font-weight:900;color:#38bdf8}footer{border-top:1px solid #1e3a5f;padding:24px;text-align:center;color:#93a9c9}
 .cert{border:3px double #f59e0b;background:#fff;color:#172554;border-radius:18px;padding:34px;text-align:center}
 .example-card details{margin-top:14px}.example-card summary{cursor:pointer;color:#7dd3fc;font-weight:800}.example-card ol{margin:14px 0;padding-left:22px;color:#c7d8f2;line-height:1.65}.example-card li{margin:7px 0}.example-result{background:#07111f;border-left:4px solid #22c55e;border-radius:10px;padding:12px 14px;color:#c7d8f2;line-height:1.6}.example-card .btn{margin-top:14px}.lang-switch{display:flex;gap:4px;background:#07111f;border:1px solid #2b4c78;border-radius:999px;padding:4px}.lang-switch button{border:0;border-radius:999px;padding:7px 12px;background:transparent;color:#a9bedd;cursor:pointer;font-weight:800}.lang-switch button.active{background:#f97316;color:#fff}
+
+.sim-stage{margin:0 0 28px;display:none}.sim-stage.open{display:block}
+.sim-progress{height:10px;background:#07111f;border:1px solid #2b4c78;border-radius:999px;overflow:hidden;margin:12px 0}
+.sim-progress>div{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e);transition:width .3s}
+.sim-opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border-radius:12px;border:1px solid #2b4c78;background:#0a1830;color:#e8f1ff;cursor:pointer;font-weight:600;line-height:1.5}
+.sim-opt:hover:not(:disabled){border-color:#f97316;background:#12325a}
+.sim-opt:disabled{cursor:default;opacity:.92}
+.sim-opt.correct{background:#14532d;border-color:#22c55e}
+.sim-opt.wrong{background:#7f1d1d;border-color:#ef4444}
+.sim-feedback{border-radius:12px;padding:13px 16px;margin:14px 0;line-height:1.6;display:none}
+.sim-feedback.ok{display:block;background:#052e16;border-left:4px solid #22c55e}
+.sim-feedback.no{display:block;background:#450a0a;border-left:4px solid #ef4444}
+.sim-status{color:#4ade80;font-weight:800;font-size:13px;margin-left:8px}
 @media(max-width:850px){.hero{grid-template-columns:1fr}#sceneWrap{height:420px}.menu{margin-left:0}}
 </style>
 </head>
@@ -90,8 +103,9 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 <section id="view-simulasi" class="view">
 <h2>Simulasi Pertahanan</h2>
 <h3>Contoh Simulasi Berdasarkan Materi</h3>
-<p class="muted">Pilih satu contoh, baca situasinya, lalu buka langkah pengerjaannya. Contoh firewall dan hardening server dapat langsung dicoba pada terminal di bawah.</p>
+<p class="muted">Pilih satu contoh lalu klik Mulai Simulasi: jawab 4 langkah keputusan, dapat umpan balik langsung dan skor. Contoh firewall dan hardening server juga dapat dicoba pada terminal di bawah.</p>
 <div class="grid" id="exampleGrid" style="margin:18px 0 28px"></div>
+<div class="card sim-stage" id="simStage"></div>
 <h3>Coba Sendiri di Terminal</h3>
 <div class="card" id="cliCard">
 <label>Perangkat</label>
@@ -242,9 +256,12 @@ const simulationExamples=[
 ];
 function renderSimulationExamples(){
   document.getElementById('exampleGrid').innerHTML=simulationExamples.map((e,i)=>{
-    const button=e.action==='materi'
+    const done=(JSON.parse(localStorage.getItem('lab3d_sim_done')||'[]')).indexOf(i)!==-1;
+    const button='<div class="row"><button class="btn orange" onclick="startSim('+i+')">▶ Mulai Simulasi</button>'
+      +(e.action==='materi'
       ? '<button class="btn" onclick="openExampleMateri('+i+')">Lihat materi terkait</button>'
-      : '<button class="btn orange" onclick="tryExampleInTerminal(\''+e.action+'\')">Coba contoh ini di terminal</button>';
+      : '<button class="btn" onclick="tryExampleInTerminal(\''+e.action+'\')">Coba contoh ini di terminal</button>')
+      +(done?'<span class="sim-status">✓ Selesai</span>':'')+'</div>';
     return '<div class="card example-card"><span class="badge">'+e.cat+'</span><h3>'+e.title+'</h3><p class="muted">'+e.scenario+'</p><details><summary>Lihat langkah contoh</summary><ol>'+e.steps.map(step=>'<li>'+step+'</li>').join('')+'</ol><div class="example-result"><b>Hasil yang diharapkan:</b> '+e.result+'</div></details>'+button+'</div>';
   }).join('');
 }
@@ -259,6 +276,128 @@ function tryExampleInTerminal(mode){
   document.getElementById('cliInput').focus();
 }
 renderSimulationExamples();
+
+/* ===== Simulasi interaktif 9 contoh / Interactive simulations ===== */
+/* tiap langkah: [tanyaID,tanyaEN,[pilihanID],[pilihanEN],indeksBenar] */
+const simPlay=[
+[
+['Data nilai siswa dibaca pihak yang tidak berhak. Pilar CIA yang terganggu?','Student grade data is read by unauthorised parties. Which CIA pillar is affected?',['Kerahasiaan','Integritas','Ketersediaan'],['Confidentiality','Integrity','Availability'],0],
+['Sebagian nilai berubah tanpa izin. Pilar yang terganggu?','Some grades change without permission. Which pillar is affected?',['Ketersediaan','Integritas','Kerahasiaan'],['Availability','Integrity','Confidentiality'],1],
+['Server tidak dapat dibuka saat pembagian rapor. Pilar yang terganggu?','The server cannot be opened during report distribution. Which pillar is affected?',['Integritas','Kerahasiaan','Ketersediaan'],['Integrity','Confidentiality','Availability'],2],
+['Sebelum menentukan pemulihan, apa yang dicatat?','Before deciding recovery actions, what should be recorded?',['Hanya nama siswa','Ketiga dampak CIA itu','Warna casing server'],['Only student names','All three CIA impacts','The server case colour'],1]
+],
+[
+['Foto kegiatan akan diunggah. Langkah pertama?','An activity photo is about to be uploaded. First step?',['Langsung unggah','Tambahkan lokasi rumah','Periksa foto dan keterangan unggahan'],['Upload immediately','Add the home location','Check the photo and caption'],2],
+['Nomor identitas dan alamat pribadi terlihat. Tindakanmu?','An identity number and private address are visible. What do you do?',['Sembunyikan nomor identitas dan alamat pribadi','Perbesar agar jelas','Tulis ulang di keterangan'],['Hide the identity number and private address','Enlarge them so they are clear','Repeat them in the caption'],0],
+['Wajah teman terlihat di foto. Apa yang dilakukan?','A friend\u2019s face is visible in the photo. What should you do?',['Tandai semua orang','Minta izin teman yang wajahnya terlihat','Abaikan saja'],['Tag everyone','Ask permission from the friend whose face is visible','Just ignore it'],1],
+['Siapa yang boleh melihat unggahan itu?','Who should be able to see the post?',['Publik untuk semua orang','Semua kontak','Batasi hanya untuk orang yang perlu melihatnya'],['Public for everyone','All contacts','Limit it to people who need to see it'],2]
+],
+[
+['Email mendesak meminta kata sandi hari ini juga. Huruf S pada S.T.O.P. berarti?','An urgent email asks for your password today. The S in S.T.O.P. means?',['Segera klik tautan','Stop: berhenti, jangan langsung mengklik tautan','Balas dengan kata sandi'],['Click the link immediately','Stop: pause, do not click the link right away','Reply with the password'],1],
+['Think: mengapa pengirim membuat suasana sangat mendesak?','Think: why does the sender create such urgency?',['Agar korban panik dan tidak sempat memeriksa','Karena pasti resmi','Agar mendapat hadiah'],['So the victim panics and has no time to check','Because it must be official','So you get a prize'],0],
+['Observe: apa yang diamati dengan teliti?','Observe: what do you examine carefully?',['Warna logo','Jumlah kata','Alamat pengirim dan alamat tautan'],['The logo colour','The word count','The sender address and link address'],2],
+['Proceed: lanjutkan melalui apa?','Proceed: continue through what?',['Tautan di email itu','Situs atau aplikasi resmi, lalu laporkan emailnya','Nomor telepon di email itu'],['The link in that email','The official site or app, then report the email','The phone number in that email'],1]
+],
+[
+['Penelepon mengaku admin dan meminta kode OTP. Tindakanmu?','A caller claiming to be an admin asks for an OTP code. What do you do?',['Berikan sebagian saja','Berikan karena mengaku admin','Jangan berikan kata sandi atau kode OTP kepada siapa pun'],['Give only part of it','Give it because they claim to be an admin','Never give a password or OTP code to anyone'],2],
+['Penelepon mulai menekan dan mengancam. Apa yang dilakukan?','The caller starts pressuring and threatening you. What do you do?',['Putuskan percakapan itu','Turuti permintaannya','Berikan kata sandi saja'],['End that conversation','Obey the request','Give only the password'],0],
+['Untuk memeriksa kebenarannya, hubungi siapa?','To verify the claim, who do you contact?',['Nomor penelepon itu','Admin melalui nomor resmi sekolah','Akun media sosial penelepon'],['That caller\u2019s number','The admin through the school\u2019s official number','The caller\u2019s social media account'],1],
+['Setelah kejadian, apa yang dilaporkan?','Afterwards, what should be reported?',['Tidak perlu lapor','Hapus riwayat panggilan','Nomor penelepon dan isi permintaannya'],['No need to report','Delete the call history','The caller\u2019s number and request'],2]
+],
+[
+['Kata sandi email masih tanggal lahir dan sama dengan media sosial. Ganti dengan apa?','The email password is still a birth date and matches social media. Replace it with what?',['Tanggal lahir ditambah 123','Frasa sandi panjang yang unik untuk email itu','Nama sekolah'],['Birth date plus 123','A long passphrase unique to that email','The school name'],1],
+['Di mana frasa sandi disimpan?','Where should the passphrase be stored?',['Di pengelola kata sandi','Di catatan terbuka','Di chat teman'],['In a password manager','In an open note','In a friend\u2019s chat'],0],
+['Lapisan perlindungan kedua yang diaktifkan?','Which second layer of protection do you enable?',['Kata sandi lebih pendek','Matikan verifikasi','MFA dengan aplikasi autentikator'],['A shorter password','Turn off verification','MFA with an authenticator app'],2],
+['Kode cadangan MFA disimpan di mana?','Where are MFA backup codes stored?',['Foto publik','Tempat aman dan terpisah','Tempel di monitor'],['A public photo','A safe, separate place','Stuck on the monitor'],1]
+],
+[
+['Server lab baru dipasang. Perintah pertama?','A new lab server is installed. First command?',['sudo ufw enable','sudo apt update','sudo rm -rf /'],['sudo ufw enable','sudo apt update','sudo rm -rf /'],1],
+['Sebelum firewall diaktifkan agar SSH admin tidak terputus?','Before enabling the firewall so admin SSH is not cut off?',['sudo ufw allow ssh','sudo ufw deny ssh','sudo shutdown now'],['sudo ufw allow ssh','sudo ufw deny ssh','sudo shutdown now'],0],
+['Aktifkan firewall UFW dengan perintah?','Enable the UFW firewall with which command?',['sudo ufw disable','sudo ufw status','sudo ufw enable'],['sudo ufw disable','sudo ufw status','sudo ufw enable'],2],
+['Periksa aturan yang berjalan dengan perintah?','Check the active rules with which command?',['sudo ufw status','sudo apt update','ping 8.8.8.8'],['sudo ufw status','sudo apt update','ping 8.8.8.8'],0]
+],
+[
+['Beri identitas router LAB-CYBER dengan perintah?','Set the router identity to LAB-CYBER with which command?',['/ip address print','/system identity set name=LAB-CYBER','/system reboot'],['/ip address print','/system identity set name=LAB-CYBER','/system reboot'],1],
+['Tambah alamat LAN 192.168.20.1/24 di ether2?','Add LAN address 192.168.20.1/24 on ether2?',['/ip dhcp-client add interface=ether2','/ip route print','/ip address add address=192.168.20.1/24 interface=ether2'],['/ip dhcp-client add interface=ether2','/ip route print','/ip address add address=192.168.20.1/24 interface=ether2'],2],
+['Tolak akses WinBox dari luar jaringan?','Deny WinBox access from outside the network?',['/ip firewall filter add chain=input protocol=tcp dst-port=8291 action=drop','/ip firewall filter add chain=input protocol=tcp dst-port=8291 action=accept','/ip service enable winbox'],['/ip firewall filter add chain=input protocol=tcp dst-port=8291 action=drop','/ip firewall filter add chain=input protocol=tcp dst-port=8291 action=accept','/ip service enable winbox'],0],
+['Periksa aturan firewall dengan perintah?','Check the firewall rules with which command?',['/system identity print','/ip firewall filter print','/interface print'],['/system identity print','/ip firewall filter print','/interface print'],1]
+],
+[
+['Router masih memakai kata sandi bawaan. Tindakan pertama?','The router still uses its default password. First action?',['Biarkan saja','Tempel kata sandi di router','Ganti kata sandi admin dan kata sandi Wi-Fi bawaan'],['Leave it','Stick the password on the router','Change the admin and default Wi-Fi passwords'],2],
+['Keamanan Wi-Fi yang diaktifkan?','Which Wi-Fi security do you enable?',['WPA2 atau WPA3','Tanpa kata sandi','WEP lama'],['WPA2 or WPA3','No password','Old WEP'],0],
+['Tamu memakai jaringan yang sama dengan jaringan utama. Solusinya?','Guests use the same network as the main one. The solution?',['Berikan kata sandi admin','Pisahkan jaringan tamu dari jaringan utama sekolah','Matikan Wi-Fi selamanya'],['Give them the admin password','Separate the guest network from the school\u2019s main network','Turn Wi-Fi off forever'],1],
+['Guru membuka data dari Wi-Fi kafe. Perlindungan yang dipakai?','A teacher opens data from cafe Wi-Fi. What protection is used?',['Tanpa perlindungan','Matikan HTTPS','VPN dan situs HTTPS'],['No protection','Turn off HTTPS','VPN and HTTPS sites'],2]
+],
+[
+['Berkas lab terenkripsi dan muncul permintaan tebusan. Langkah pertama?','Lab files are encrypted and a ransom demand appears. First step?',['Bayar tebusan','Putuskan komputer dari jaringan','Sebarkan ke semua komputer'],['Pay the ransom','Disconnect the computer from the network','Spread it to all computers'],1],
+['Soal tebusan dan bukti kejadian?','What about the ransom and evidence?',['Jangan membayar tebusan dan jangan menghapus bukti','Bayar agar cepat selesai','Hapus semua bukti'],['Do not pay the ransom and do not delete evidence','Pay to finish quickly','Delete all evidence'],0],
+['Laporkan kepada siapa?','Report it to whom?',['Pelaku','Teman saja','Guru atau penanggung jawab lab'],['The attacker','Only a friend','The teacher or lab supervisor'],2],
+['Data dipulihkan dari mana?','Data is restored from where?',['Berkas yang terenkripsi','Cadangan bersih, lalu evaluasi penyebabnya','Unduhan acak dari internet'],['The encrypted files','A clean backup, then evaluate the cause','Random downloads from the internet'],1]
+]
+];
+let simState=null;
+function simTxt(id,en){return (typeof currentLang!=='undefined'&&currentLang==='en')?en:id}
+function startSim(i){
+  simState={i:i,step:0,score:0,answered:false,picked:-1};
+  renderSim();
+  const st=document.getElementById('simStage');
+  st.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderSim(){
+  const st=document.getElementById('simStage');
+  if(!simState){st.className='card sim-stage';st.innerHTML='';return}
+  const ex=simulationExamples[simState.i],steps=simPlay[simState.i];
+  st.className='card sim-stage open';
+  if(simState.step>=steps.length){
+    const total=steps.length,score=Math.round(simState.score/total*100);
+    const done=JSON.parse(localStorage.getItem('lab3d_sim_done')||'[]');
+    if(done.indexOf(simState.i)===-1){done.push(simState.i);localStorage.setItem('lab3d_sim_done',JSON.stringify(done));renderSimulationExamples()}
+    st.innerHTML='<span class="badge">'+ex.cat+'</span><h3>'+ex.title+'</h3>'
+      +'<div class="sim-progress"><div style="width:100%"></div></div>'
+      +'<p class="muted">'+simTxt('Simulasi selesai. Benar ','Simulation complete. Correct ')+simState.score+' '+simTxt('dari','of')+' '+total+'.</p>'
+      +'<div class="stat">'+score+'</div>'
+      +'<div class="example-result"><b>'+simTxt('Hasil yang diharapkan:','Expected result:')+'</b> '+ex.result+'</div>'
+      +'<div class="row" style="margin-top:14px"><button class="btn orange" onclick="startSim('+simState.i+')">'+simTxt('Ulangi Simulasi','Restart Simulation')+'</button>'
+      +(ex.action==='materi'
+        ?'<button class="btn" onclick="openExampleMateri('+simState.i+')">'+simTxt('Lihat materi terkait','View related material')+'</button>'
+        :'<button class="btn" onclick="tryExampleInTerminal(\''+ex.action+'\')">'+simTxt('Coba contoh ini di terminal','Try this example in the terminal')+'</button>')
+      +'<button class="btn" onclick="closeSim()">'+simTxt('Tutup','Close')+'</button></div>';
+    return;
+  }
+  const q=steps[simState.step],en=(typeof currentLang!=='undefined'&&currentLang==='en');
+  const opts=en?q[3]:q[2];
+  let html='<span class="badge">'+ex.cat+'</span><h3>'+ex.title+'</h3>'
+    +'<p class="muted">'+ex.scenario+'</p>'
+    +'<div class="row"><b>'+simTxt('Langkah','Step')+' '+(simState.step+1)+' '+simTxt('dari','of')+' '+steps.length+'</b>'
+    +'<span class="muted">'+simTxt('Skor','Score')+': '+simState.score+'</span></div>'
+    +'<div class="sim-progress"><div style="width:'+Math.round(simState.step/steps.length*100)+'%"></div></div>'
+    +'<p><b>'+(en?q[1]:q[0])+'</b></p>';
+  opts.forEach((o,j)=>{
+    let cls='sim-opt';
+    if(simState.answered){if(j===q[4])cls+=' correct';else if(j===simState.picked)cls+=' wrong'}
+    html+='<button class="'+cls+'" '+(simState.answered?'disabled':'')+' onclick="answerSim('+j+')">'+String.fromCharCode(65+j)+'. '+o+'</button>';
+  });
+  if(simState.answered){
+    const ok=simState.picked===q[4];
+    html+='<div class="sim-feedback '+(ok?'ok':'no')+'"><b>'+(ok?simTxt('Benar. ','Correct. '):simTxt('Belum tepat. ','Not quite. '))+'</b>'
+      +simTxt('Langkah yang benar: ','The correct step: ')+opts[q[4]]+'</div>'
+      +'<button class="btn orange" onclick="nextSim()">'+(simState.step+1>=steps.length?simTxt('Lihat Hasil','See Result'):simTxt('Langkah Berikutnya','Next Step'))+'</button>';
+  }
+  st.innerHTML=html;
+}
+function answerSim(j){
+  if(!simState||simState.answered)return;
+  simState.answered=true;simState.picked=j;
+  if(j===simPlay[simState.i][simState.step][4])simState.score++;
+  renderSim();
+}
+function nextSim(){
+  if(!simState)return;
+  simState.step++;simState.answered=false;simState.picked=-1;
+  renderSim();
+  document.getElementById('simStage').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeSim(){simState=null;renderSim()}
 
 const cliTasks={
 mikrotik:{title:'Tugas Firewall MikroTik: beri identitas LAB-CYBER, tambah IP 192.168.20.1/24 di ether2, tolak akses WinBox dari luar, lalu lihat aturan firewall.',steps:[
@@ -626,7 +765,7 @@ Object.assign(langDict,{"Guru menerima email mengaku dari bank, meminta klik tau
 
 Object.assign(langDict,{
 "Contoh Simulasi Berdasarkan Materi":"Simulation Examples Based on the Materials",
-"Pilih satu contoh, baca situasinya, lalu buka langkah pengerjaannya. Contoh firewall dan hardening server dapat langsung dicoba pada terminal di bawah.":"Choose an example, read the situation, then open its steps. The firewall and server-hardening examples can be tried directly in the terminal below.",
+"Pilih satu contoh lalu klik Mulai Simulasi: jawab 4 langkah keputusan, dapat umpan balik langsung dan skor. Contoh firewall dan hardening server juga dapat dicoba pada terminal di bawah.":"Choose an example, read the situation, then open its steps. The firewall and server-hardening examples can be tried directly in the terminal below.",
 "Coba Sendiri di Terminal":"Try It Yourself in the Terminal",
 "Lihat langkah contoh":"View example steps",
 "Hasil yang diharapkan:":"Expected result:",
@@ -745,6 +884,7 @@ function setLanguage(lang){
   if(bi){bi.classList.toggle('active',currentLang==='id');bi.setAttribute('aria-pressed',currentLang==='id')}
   if(be){be.classList.toggle('active',currentLang==='en');be.setAttribute('aria-pressed',currentLang==='en')}
   processTree(document.body);
+  if(typeof renderSim==='function'&&typeof simState!=='undefined'&&simState)renderSim();
 }
 new MutationObserver(muts=>{
   muts.forEach(m=>{
