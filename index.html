@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulasi LAB 3D TKJ — cakbudi.my.id</title>
-<meta name="description" content="Lab virtual 3D TKJ: hardware jaringan, MikroTik, Cisco, Linux, troubleshooting, latihan UKK dan sertifikat.">
+<meta name="description" content="Lab virtual 3D TKJ: perangkat keras jaringan, MikroTik, Cisco, Linux, pemecahan masalah, latihan UKK dan sertifikat.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#07111f;color:#e8f1ff}
 a{color:#38bdf8}header{position:sticky;top:0;z-index:20;background:rgba(7,17,31,.94);backdrop-filter:blur(10px);border-bottom:1px solid #1e3a5f}
@@ -37,7 +37,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 <button onclick="showView('lab')">Lab 3D</button>
 <button onclick="showView('materi')">Materi</button>
 <button onclick="showView('simulasi')">Simulasi</button>
-<button onclick="showView('trouble')">Troubleshooting</button>
+<button onclick="showView('trouble')">Pemecahan Masalah</button>
 <button onclick="showView('kuis')">Kuis UKK</button>
 <button onclick="showView('sertifikat')">Sertifikat</button>
 <button class="btn orange" onclick="showView('masuk')" id="authBtn">Masuk</button>
@@ -47,32 +47,32 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 <div class="hero">
 <div class="card">
 <span class="badge">LAB VIRTUAL TKJ</span>
-<h1>Explore Hardware.<br>Understand Technology.<br><span style="color:#f97316">Master IT.</span></h1>
-<p class="muted">Belajar perangkat jaringan dalam 3D, latihan konfigurasi MikroTik dan Cisco, troubleshooting seperti teknisi, persiapan MTCNA, CCNA, LPIC-1, dan UKK TKJ.</p>
+<h1>Kenali Perangkat.<br>Pahami Teknologi.<br><span style="color:#f97316">Kuasai TI.</span></h1>
+<p class="muted">Belajar perangkat jaringan dalam 3D, latihan konfigurasi MikroTik dan Cisco, pemecahan masalah seperti teknisi, persiapan MTCNA, CCNA, LPIC-1, dan UKK TKJ.</p>
 <div class="row"><button class="btn orange" onclick="showView('lab')">Mulai Lab 3D</button><button class="btn" onclick="showView('kuis')">Latihan UKK</button></div>
 <p class="muted" id="userStatus">Mode tamu: semua simulasi bisa dicoba. Masuk untuk menyimpan nilai dan sertifikat.</p>
 </div>
 <div class="card">
-<div id="sceneWrap"><div class="hint">Seret untuk memutar • roda mouse untuk zoom</div></div>
+<div id="sceneWrap"><div class="hint">Seret untuk memutar • roda tetikus untuk memperbesar</div></div>
 <div class="row" style="margin-top:14px">
 <button class="btn" onclick="buildModel('router')">Router MikroTik</button>
 <button class="btn" onclick="buildModel('switch')">Switch</button>
 <button class="btn" onclick="buildModel('server')">Server</button>
 <button class="btn green" onclick="toggleRotate()" id="rotateBtn">Putar otomatis: mati</button>
 </div>
-<label>Exploded view / pisahkan komponen</label>
+<label>Tampilan terurai / pisahkan komponen</label>
 <input type="range" id="explode" min="0" max="100" value="0" oninput="setExplode(this.value)">
 </div>
 </div>
 <div class="grid" style="margin-top:20px">
 <div class="card"><div class="stat">3D</div><h3>Lihat cara kerjanya</h3><p class="muted">Putar router, switch, dan server. Pisahkan komponen dan pelajari fungsi tiap bagian.</p></div>
 <div class="card"><div class="stat">CLI</div><h3>Bangun jaringan</h3><p class="muted">Latihan perintah MikroTik RouterOS dan Cisco IOS dengan pemeriksaan jawaban.</p></div>
-<div class="card"><div class="stat">UKK</div><h3>Siap ujian</h3><p class="muted">Kuis jaringan, Linux, dan troubleshooting dengan nilai dan pembahasan.</p></div>
+<div class="card"><div class="stat">UKK</div><h3>Siap ujian</h3><p class="muted">Kuis jaringan, Linux, dan pemecahan masalah dengan nilai dan pembahasan.</p></div>
 <div class="card"><div class="stat">✓</div><h3>Sertifikat terverifikasi</h3><p class="muted">Nilai minimal 70 dapat membuat sertifikat berkode yang bisa diperiksa.</p></div>
 </div>
 </section>
 <section id="view-lab" class="view">
-<h2>Lab Hardware 3D</h2><p class="muted">Pilih perangkat di panggung 3D Beranda, seret untuk memutar, gunakan slider exploded view, lalu klik komponen di bawah.</p>
+<h2>Lab Perangkat Keras 3D</h2><p class="muted">Pilih perangkat di panggung 3D Beranda, seret untuk memutar, gunakan penggeser tampilan terurai, lalu klik komponen di bawah.</p>
 <button class="btn orange" onclick="showView('home')">Buka panggung 3D</button>
 <div class="grid" id="parts" style="margin-top:18px"></div>
 <div class="card" id="partDetail" style="margin-top:18px"><h3>Pilih komponen</h3><p class="muted">Penjelasan fungsi komponen akan tampil di sini.</p></div>
@@ -97,7 +97,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 </section>
 
 <section id="view-trouble" class="view">
-<h2>Troubleshooting Seperti Teknisi</h2>
+<h2>Pemecahan Masalah Seperti Teknisi</h2>
 <div id="troubleBox"></div>
 </section>
 
@@ -126,7 +126,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 <section id="view-masuk" class="view">
 <h2>Masuk / Daftar</h2>
 <div class="card" style="max-width:560px">
-<p class="muted" id="authInfo">Isi config.js dengan URL dan anon key Supabase akun baru untuk login online. Jika kosong, mode demo tersimpan di browser ini.</p>
+<p class="muted" id="authInfo">Isi config.js dengan URL dan anon key Supabase akun baru untuk masuk daring. Jika kosong, mode peraga tersimpan di browser ini.</p>
 <label>Nama</label><input id="authName" placeholder="Nama lengkap">
 <label>Email</label><input id="authEmail" type="email" placeholder="email@sekolah.sch.id">
 <label>Kata sandi</label><input id="authPass" type="password" placeholder="Minimal 6 karakter">
@@ -147,7 +147,7 @@ let supabaseClient=null;
 try{
   if(window.LAB_CONFIG && LAB_CONFIG.supabaseUrl && LAB_CONFIG.supabaseAnonKey && window.supabase){
     supabaseClient=window.supabase.createClient(LAB_CONFIG.supabaseUrl,LAB_CONFIG.supabaseAnonKey);
-    document.getElementById('authInfo').textContent='Login online Supabase aktif.';
+    document.getElementById('authInfo').textContent='Masuk daring Supabase aktif.';
   }
 }catch(e){console.warn(e)}
 
@@ -180,16 +180,16 @@ async function authAction(type){
   }else{
     const users=JSON.parse(localStorage.getItem('lab3d_users')||'{}');
     if(type==='register'){
-      if(users[email]){msg.textContent='Email sudah terdaftar di mode demo.';return}
+      if(users[email]){msg.textContent='Email sudah terdaftar di mode peraga.';return}
       users[email]={name:name||email.split('@')[0],pass:pass};
       localStorage.setItem('lab3d_users',JSON.stringify(users));
-      msg.textContent='Pendaftaran demo berhasil, silakan masuk.';
+      msg.textContent='Pendaftaran peraga berhasil, silakan masuk.';
       return;
     }
-    if(!users[email]||users[email].pass!==pass){msg.textContent='Email atau kata sandi demo salah.';return}
+    if(!users[email]||users[email].pass!==pass){msg.textContent='Email atau kata sandi peraga salah.';return}
     currentUser={name:users[email].name,email:email};
     localStorage.setItem('lab3d_user',JSON.stringify(currentUser));
-    msg.textContent='Berhasil masuk mode demo.';
+    msg.textContent='Berhasil masuk mode peraga.';
   }
   refreshUser();
 }
@@ -202,29 +202,29 @@ async function logout(){
 const partsData=[
 ['CPU / SoC','Otak perangkat. Memproses routing, firewall, DHCP, dan layanan jaringan.'],
 ['RAM','Memori kerja sementara untuk tabel routing, koneksi aktif, dan proses sistem.'],
-['Flash / Storage','Menyimpan RouterOS/IOS, konfigurasi, backup, dan file sistem.'],
+['Memori Flash / Penyimpanan','Menyimpan RouterOS/IOS, konfigurasi, cadangan, dan berkas sistem.'],
 ['Port Ethernet','Menghubungkan kabel UTP. Periksa kecepatan link, duplex, dan lampu indikator.'],
 ['Port SFP','Slot modul fiber optik untuk uplink jarak jauh dan kecepatan tinggi.'],
 ['Antena Wi-Fi','Memancarkan dan menerima sinyal radio. Posisi antena memengaruhi cakupan.'],
-['Power Supply','Mengubah listrik menjadi tegangan kerja perangkat. Gunakan adaptor sesuai spesifikasi.'],
-['Heatsink','Membuang panas CPU agar perangkat stabil saat beban tinggi.']
+['Catu Daya','Mengubah listrik menjadi tegangan kerja perangkat. Gunakan adaptor sesuai spesifikasi.'],
+['Pendingin (Heatsink)','Membuang panas CPU agar perangkat stabil saat beban tinggi.']
 ];
 document.getElementById('parts').innerHTML=partsData.map((p,i)=>'<div class="card part" onclick="showPart('+i+')"><h3>'+p[0]+'</h3><p class="muted">Klik untuk penjelasan</p></div>').join('');
 function showPart(i){document.getElementById('partDetail').innerHTML='<h3>'+partsData[i][0]+'</h3><p class="muted">'+partsData[i][1]+'</p>'}
 
 const materi=[
-['MTCNA','RouterOS Dasar','WinBox, identity, user, backup, upgrade, dan reset konfigurasi.'],
-['MTCNA','DHCP & NAT','DHCP server/client, masquerade, port forwarding, dan firewall dasar.'],
-['MTCNA','Wireless','Mode AP/station, SSID, security profile, dan scanning frekuensi.'],
-['CCNA','OSI & TCP/IP','Lapisan jaringan, enkapsulasi, IPv4, IPv6, dan subnetting.'],
-['CCNA','VLAN & Trunk','Membuat VLAN, access port, trunk 802.1Q, dan inter-VLAN routing.'],
-['CCNA','OSPF','Neighbor, area, cost, dan verifikasi tabel routing.'],
-['LPIC-1','Linux Command Line','File, permission, proses, package, dan shell dasar.'],
-['LPIC-1','Boot & Service','BIOS/UEFI, bootloader, systemd, log, dan troubleshooting boot.'],
-['UKK','Instalasi LAN','Kabel UTP, crimping, pengujian tester, dan dokumentasi topologi.'],
+['MTCNA','RouterOS Dasar','WinBox, identitas, pengguna, cadangan, pemutakhiran, dan atur ulang konfigurasi.'],
+['MTCNA','DHCP & NAT','Server/klien DHCP, masquerade, penerusan porta, dan tembok api dasar.'],
+['MTCNA','Nirkabel','Mode AP/stasiun, SSID, profil keamanan, dan pemindaian frekuensi.'],
+['CCNA','OSI & TCP/IP','Lapisan jaringan, enkapsulasi, IPv4, IPv6, dan pembagian subnet.'],
+['CCNA','VLAN & Trunk','Membuat VLAN, porta akses, trunk 802.1Q, dan perutean antar-VLAN.'],
+['CCNA','OSPF','Tetangga, area, biaya, dan verifikasi tabel perutean.'],
+['LPIC-1','Baris Perintah Linux','Berkas, izin akses, proses, paket, dan shell dasar.'],
+['LPIC-1','Booting & Layanan','BIOS/UEFI, bootloader, systemd, catatan log, dan pemecahan masalah booting.'],
+['UKK','Instalasi LAN','Kabel UTP, crimping, pengujian alat uji, dan dokumentasi topologi.'],
 ['UKK','Server Linux','IP statis, SSH, web server, DNS, dan DHCP server.'],
-['UKK','Keamanan Jaringan','Password kuat, firewall, update, backup, dan hak akses.'],
-['UKK','Troubleshooting','Metode OSI, ping, traceroute, cek kabel, IP, gateway, dan DNS.']
+['UKK','Keamanan Jaringan','Kata sandi kuat, tembok api, pemutakhiran, cadangan, dan hak akses.'],
+['UKK','Pemecahan Masalah','Metode OSI, ping, traceroute, cek kabel, IP, gerbang jaringan, dan DNS.']
 ];
 function filterMateri(cat){
   const list=materi.filter(m=>cat==='Semua'||m[0]===cat);
@@ -233,17 +233,17 @@ function filterMateri(cat){
 filterMateri('Semua');
 
 const cliTasks={
-mikrotik:{title:'Tugas MikroTik: beri identity LAB-TKJ, tambah IP 192.168.10.1/24 di ether2, aktifkan DHCP pool secara sederhana, lalu lihat IP.',steps:[
-['/system identity set name=LAB-TKJ','Identity berhasil diubah.'],
+mikrotik:{title:'Tugas MikroTik: beri identitas LAB-TKJ, tambah IP 192.168.10.1/24 di ether2, buat kumpulan alamat DHCP secara sederhana, lalu lihat IP.',steps:[
+['/system identity set name=LAB-TKJ','Identitas berhasil diubah.'],
 ['/ip address add address=192.168.10.1/24 interface=ether2','IP ether2 ditambahkan.'],
-['/ip pool add name=pool-lan ranges=192.168.10.10-192.168.10.100','Pool DHCP dibuat.'],
+['/ip pool add name=pool-lan ranges=192.168.10.10-192.168.10.100','Kumpulan alamat DHCP dibuat.'],
 ['/ip address print','0 192.168.10.1/24 ether2\nSelesai. Konfigurasi dasar benar.']]},
-cisco:{title:'Tugas Cisco: masuk privileged EXEC, configuration terminal, hostname SW-LAB, buat VLAN 10, simpan konfigurasi.',steps:[
+cisco:{title:'Tugas Cisco: masuk mode EXEC istimewa, terminal konfigurasi, nama host SW-LAB, buat VLAN 10, simpan konfigurasi.',steps:[
 ['enable','Switch#'],
 ['configure terminal','Switch(config)#'],
 ['hostname SW-LAB','SW-LAB(config)#'],
 ['vlan 10','SW-LAB(config-vlan)# VLAN 10 dibuat.'],
-['write memory','Building configuration...\n[OK] Selesai.']]}
+['write memory','Menyimpan konfigurasi...\n[OK] Selesai.']]}
 };
 let cliStep=0;
 function resetCli(){
@@ -277,9 +277,9 @@ function cliHint(){
 resetCli();
 
 const trouble=[
-['Semua PC tidak bisa internet, tetapi bisa ping gateway. Langkah pertama?',['Cek DNS dan routing/NAT di router','Ganti semua kabel','Install ulang PC'],0,'Ping gateway berhasil berarti LAN lokal jalan. Periksa DNS, default route, dan NAT.'],
-['Satu PC tidak dapat IP dari DHCP, PC lain normal.',['Cek kabel, port switch, dan DHCP client PC itu','Restart server sekolah','Ganti IP gateway'],0,'Masalah satu perangkat: periksa fisik dan konfigurasi client terlebih dahulu.'],
-['Wi-Fi terlihat tetapi selalu gagal tersambung.',['Cek password/security profile dan jarak sinyal','Hapus semua VLAN','Matikan DHCP'],0,'Periksa autentikasi, mode keamanan, dan kualitas sinyal.']
+['Semua PC tidak bisa internet, tetapi bisa ping gerbang jaringan. Langkah pertama?',['Cek DNS dan perutean/NAT di router','Ganti semua kabel','Pasang ulang PC'],0,'Ping gerbang jaringan berhasil berarti LAN lokal jalan. Periksa DNS, rute bawaan, dan NAT.'],
+['Satu PC tidak dapat IP dari DHCP, PC lain normal.',['Cek kabel, port switch, dan DHCP client PC itu','Mulai ulang server sekolah','Ganti IP gateway'],0,'Masalah satu perangkat: periksa fisik dan konfigurasi klien terlebih dahulu.'],
+['Wi-Fi terlihat tetapi selalu gagal tersambung.',['Cek kata sandi/profil keamanan dan jarak sinyal','Hapus semua VLAN','Matikan DHCP'],0,'Periksa pengesahan, mode keamanan, dan kualitas sinyal.']
 ];
 document.getElementById('troubleBox').innerHTML=trouble.map((t,i)=>'<div class="card" style="margin-bottom:16px"><h3>Kasus '+(i+1)+'</h3><p>'+t[0]+'</p>'+t[1].map((o,j)=>'<button class="btn" style="display:block;margin:8px 0" onclick="answerTrouble('+i+','+j+')">'+o+'</button>').join('')+'<p class="muted" id="trouble-'+i+'"></p></div>').join('');
 function answerTrouble(i,j){
@@ -294,9 +294,9 @@ const quiz=[
 ['Port HTTPS adalah...',['80','21','443','53'],2],
 ['NAT masquerade berfungsi...',['Mengubah IP privat ke IP publik','Membuat VLAN','Menghapus routing','Mengatur password'],0],
 ['Kabel UTP Cat5e mendukung kecepatan hingga...',['10 Mbps','100 Mbps','1 Gbps','100 Gbps'],2],
-['Perintah Cisco masuk privileged EXEC adalah...',['enable','login','sudo','config'],0],
+['Perintah Cisco masuk mode EXEC istimewa adalah...',['enable','login','sudo','config'],0],
 ['DNS menerjemahkan...',['Nama domain ke IP','IP ke MAC saja','File ke folder','Sinyal ke listrik'],0],
-['Langkah troubleshooting pertama saat link mati adalah...',['Cek kabel dan lampu port','Install ulang OS','Ganti router','Hapus DNS'],0]
+['Langkah pemecahan masalah pertama saat link mati adalah...',['Cek kabel dan lampu port','Install ulang OS','Ganti router','Hapus DNS'],0]
 ];
 document.getElementById('quizBox').innerHTML=quiz.map((q,i)=>'<div class="q"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>').join('')+'</div>').join('');
 async function submitQuiz(){
@@ -330,11 +330,11 @@ async function verifyCert(){
   const msg=document.getElementById('verifyMsg');
   if(supabaseClient){
     const res=await supabaseClient.from('certificates').select('code,full_name,score,created_at').eq('code',code).maybeSingle();
-    if(res.data){msg.textContent='Valid: '+res.data.full_name+', nilai '+res.data.score+', kode '+res.data.code;return}
+    if(res.data){msg.textContent='Sah: '+res.data.full_name+', nilai '+res.data.score+', kode '+res.data.code;return}
   }
   const all=JSON.parse(localStorage.getItem('lab3d_certs')||'{}');
   const c=all[code];
-  msg.textContent=c?('Valid: '+c.name+', nilai '+c.score+', tanggal '+c.date):'Kode tidak ditemukan di perangkat/database ini.';
+  msg.textContent=c?('Sah: '+c.name+', nilai '+c.score+', tanggal '+c.date):'Kode tidak ditemukan di perangkat/database ini.';
 }
 
 /* ===== 3D ===== */
