@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulasi LAB 3D TKJ — cakbudi.my.id</title>
-<meta name="description" content="Lab virtual 3D TKJ: perangkat keras jaringan, MikroTik, Cisco, Linux, pemecahan masalah, latihan UKK dan sertifikat.">
+<title>Lab Cyber Security — cakbudi.my.id</title>
+<meta name="description" content="Lab Cyber Security: pengantar keamanan siber, etika digital, social engineering, MFA, hardening server, firewall, Wi-Fi, VPN, penanganan insiden, kuis dan sertifikat.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#07111f;color:#e8f1ff}
 a{color:#38bdf8}header{position:sticky;top:0;z-index:20;background:rgba(7,17,31,.94);backdrop-filter:blur(10px);border-bottom:1px solid #1e3a5f}
@@ -35,14 +35,14 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 </head>
 <body>
 <header><div class="nav">
-<div class="logo">SIMULASI <span>LAB 3D</span> TKJ</div>
+<div class="logo">LAB <span>CYBER</span> SECURITY</div>
 <nav class="menu">
 <button onclick="showView('home')">Beranda</button>
 <button onclick="showView('lab')">Lab 3D</button>
 <button onclick="showView('materi')">Materi</button>
 <button onclick="showView('simulasi')">Simulasi</button>
 <button onclick="showView('trouble')">Pemecahan Masalah</button>
-<button onclick="showView('kuis')">Kuis UKK</button>
+<button onclick="showView('kuis')">Kuis</button>
 <button onclick="showView('sertifikat')">Sertifikat</button>
 <div class="lang-switch" role="group" aria-label="Pilihan bahasa / Language"><button id="langId" onclick="setLanguage('id')">Indonesia</button><button id="langEn" onclick="setLanguage('en')">English</button></div>
 <button class="btn orange" onclick="showView('masuk')" id="authBtn">Masuk</button>
@@ -51,18 +51,18 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 <section id="view-home" class="view active">
 <div class="hero">
 <div class="card">
-<span class="badge">LAB VIRTUAL TKJ</span>
-<h1>Kenali Perangkat.<br>Pahami Teknologi.<br><span style="color:#f97316">Kuasai TI.</span></h1>
-<p class="muted">Belajar perangkat jaringan dalam 3D, latihan konfigurasi MikroTik dan Cisco, pemecahan masalah seperti teknisi, persiapan MTCNA, CCNA, LPIC-1, dan UKK TKJ.</p>
-<div class="row"><button class="btn orange" onclick="showView('lab')">Mulai Lab 3D</button><button class="btn" onclick="showView('kuis')">Latihan UKK</button></div>
+<span class="badge">LAB VIRTUAL KEAMANAN SIBER</span>
+<h1>Kenali Ancaman.<br>Lindungi Data.<br><span style="color:#f97316">Amankan Sekolah.</span></h1>
+<p class="muted">Belajar keamanan siber dari materi kemarin: pengantar keamanan siber, etika digital, social engineering, autentikasi multifaktor (MFA), hardening server, firewall, Wi-Fi, VPN, serta penanganan insiden dan pemulihan data.</p>
+<div class="row"><button class="btn orange" onclick="showView('lab')">Mulai Lab 3D</button><button class="btn" onclick="showView('kuis')">Latihan Kuis</button></div>
 <p class="muted" id="userStatus">Mode tamu: semua simulasi bisa dicoba. Masuk untuk menyimpan nilai dan sertifikat.</p>
 </div>
 <div class="card">
 <div id="sceneWrap"><div class="hint">Seret untuk memutar • roda tetikus untuk memperbesar</div></div>
 <div class="row" style="margin-top:14px">
-<button class="btn" onclick="buildModel('router')">Router MikroTik</button>
-<button class="btn" onclick="buildModel('switch')">Switch</button>
-<button class="btn" onclick="buildModel('server')">Server</button>
+<button class="btn" onclick="buildModel('router')">Firewall</button>
+<button class="btn" onclick="buildModel('switch')">Wi-Fi / VPN</button>
+<button class="btn" onclick="buildModel('server')">Server Aman</button>
 <button class="btn green" onclick="toggleRotate()" id="rotateBtn">Putar otomatis: mati</button>
 </div>
 <label>Tampilan terurai / pisahkan komponen</label>
@@ -70,28 +70,28 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 </div>
 </div>
 <div class="grid" style="margin-top:20px">
-<div class="card"><div class="stat">3D</div><h3>Lihat cara kerjanya</h3><p class="muted">Putar router, switch, dan server. Pisahkan komponen dan pelajari fungsi tiap bagian.</p></div>
-<div class="card"><div class="stat">CLI</div><h3>Bangun jaringan</h3><p class="muted">Latihan perintah MikroTik RouterOS dan Cisco IOS dengan pemeriksaan jawaban.</p></div>
-<div class="card"><div class="stat">UKK</div><h3>Siap ujian</h3><p class="muted">Kuis jaringan, Linux, dan pemecahan masalah dengan nilai dan pembahasan.</p></div>
+<div class="card"><div class="stat">3D</div><h3>Lihat lapisan pertahanan</h3><p class="muted">Putar firewall, perangkat Wi-Fi/VPN, dan server. Pisahkan komponen dan pelajari fungsi tiap lapisan keamanan.</p></div>
+<div class="card"><div class="stat">MFA</div><h3>Amankan akun</h3><p class="muted">Kata sandi kuat, autentikasi multifaktor, dan waspada social engineering serta phishing.</p></div>
+<div class="card"><div class="stat">SOS</div><h3>Tangani insiden</h3><p class="muted">Kenali tanda serangan, isolasi perangkat, laporkan, pulihkan data dari cadangan, lalu evaluasi.</p></div>
 <div class="card"><div class="stat">✓</div><h3>Sertifikat terverifikasi</h3><p class="muted">Nilai minimal 70 dapat membuat sertifikat berkode yang bisa diperiksa.</p></div>
 </div>
 </section>
 <section id="view-lab" class="view">
-<h2>Lab Perangkat Keras 3D</h2><p class="muted">Pilih perangkat di panggung 3D Beranda, seret untuk memutar, gunakan penggeser tampilan terurai, lalu klik komponen di bawah.</p>
+<h2>Lab Keamanan Siber 3D</h2><p class="muted">Pilih lapisan pertahanan di panggung 3D Beranda, seret untuk memutar, gunakan penggeser tampilan terurai, lalu klik komponen keamanan di bawah.</p>
 <button class="btn orange" onclick="showView('home')">Buka panggung 3D</button>
 <div class="grid" id="parts" style="margin-top:18px"></div>
 <div class="card" id="partDetail" style="margin-top:18px"><h3>Pilih komponen</h3><p class="muted">Penjelasan fungsi komponen akan tampil di sini.</p></div>
 </section>
 <section id="view-materi" class="view">
-<h2>Materi Sertifikasi &amp; UKK</h2>
-<div class="row"><button class="btn" onclick="filterMateri('Semua')">Semua</button><button class="btn" onclick="filterMateri('MTCNA')">MTCNA</button><button class="btn" onclick="filterMateri('CCNA')">CCNA</button><button class="btn" onclick="filterMateri('LPIC-1')">LPIC-1</button><button class="btn" onclick="filterMateri('UKK')">UKK</button></div>
+<h2>Materi Keamanan Siber</h2>
+<div class="row"><button class="btn" onclick="filterMateri('Semua')">Semua</button><button class="btn" onclick="filterMateri('Pengantar')">Pengantar</button><button class="btn" onclick="filterMateri('Etika Digital')">Etika Digital</button><button class="btn" onclick="filterMateri('Ancaman')">Ancaman</button><button class="btn" onclick="filterMateri('Hardening')">Hardening</button><button class="btn" onclick="filterMateri('Jaringan')">Jaringan</button><button class="btn" onclick="filterMateri('Insiden')">Insiden</button></div>
 <div class="grid" id="materiGrid" style="margin-top:18px"></div>
 </section>
 <section id="view-simulasi" class="view">
-<h2>Simulasi Konfigurasi</h2>
+<h2>Simulasi Pertahanan</h2>
 <div class="card">
 <label>Perangkat</label>
-<select id="cliMode" onchange="resetCli()"><option value="mikrotik">MikroTik RouterOS</option><option value="cisco">Cisco IOS</option></select>
+<select id="cliMode" onchange="resetCli()"><option value="mikrotik">Firewall MikroTik</option><option value="cisco">Hardening Server Linux</option></select>
 <p class="muted" id="cliTask"></p>
 <div class="terminal" id="terminal"></div>
 <label>Perintah</label>
@@ -102,12 +102,12 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 </section>
 
 <section id="view-trouble" class="view">
-<h2>Pemecahan Masalah Seperti Teknisi</h2>
+<h2>Tangani Insiden Seperti Tim Keamanan</h2>
 <div id="troubleBox"></div>
 </section>
 
 <section id="view-kuis" class="view">
-<h2>Kuis UKK TKJ</h2><p class="muted">10 soal. Nilai minimal 70 untuk sertifikat.</p>
+<h2>Kuis Keamanan Siber</h2><p class="muted">10 soal. Nilai minimal 70 untuk sertifikat.</p>
 <div id="quizBox"></div>
 <button class="btn orange" onclick="submitQuiz()">Kumpulkan Jawaban</button>
 <div class="card" id="quizResult" style="margin-top:18px;display:none"></div>
@@ -121,7 +121,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 <button class="btn orange" onclick="makeCert()">Buat Sertifikat</button>
 <p class="muted" id="certMsg">Selesaikan kuis dengan nilai minimal 70 terlebih dahulu.</p></div>
 <div class="card"><h3>Verifikasi sertifikat</h3>
-<label>Kode sertifikat</label><input id="verifyCode" placeholder="LAB3D-XXXXXX">
+<label>Kode sertifikat</label><input id="verifyCode" placeholder="CYBER-XXXXXX">
 <button class="btn" onclick="verifyCert()">Periksa Kode</button>
 <p class="muted" id="verifyMsg"></p></div>
 </div>
@@ -140,7 +140,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;a
 </div>
 </section>
 </main>
-<footer>Simulasi LAB 3D TKJ • cakbudi.my.id • Dibuat untuk pembelajaran TKJ</footer>
+<footer>Lab Cyber Security • cakbudi.my.id • Budi Santosa, S.T. — Guru Informatika SMK Negeri 12 Surabaya • Untuk Siswa SMK</footer>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -205,32 +205,19 @@ async function logout(){
 }
 
 const partsData=[
-['CPU / SoC','Otak perangkat. Memproses routing, firewall, DHCP, dan layanan jaringan.',"<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'> <rect x='105' y='35' width='110' height='110' rx='10' fill='#14532d' stroke='#22c55e' stroke-width='3'/> <rect x='128' y='58' width='64' height='64' rx='6' fill='#1f2937' stroke='#94a3b8' stroke-width='2'/> <text x='160' y='88' text-anchor='middle' fill='#e8f1ff' font-size='17' font-weight='800'>CPU</text> <text x='160' y='108' text-anchor='middle' fill='#7dd3fc' font-size='12'>SoC</text> <g stroke='#f59e0b' stroke-width='5' stroke-linecap='round'> <path d='M125 35V18M145 35V18M165 35V18M185 35V18M205 35V18'/> <path d='M125 145v17M145 145v17M165 145v17M185 145v17M205 145v17'/> <path d='M105 58H88M105 80H88M105 102H88M105 124H88'/> <path d='M215 58h17M215 80h17M215 102h17M215 124h17'/></g> <circle cx='118' cy='48' r='5' fill='#f97316'/></svg>"],
-['RAM','Memori kerja sementara untuk tabel routing, koneksi aktif, dan proses sistem.',"<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'> <g transform='rotate(-8 160 90)'> <rect x='35' y='62' width='250' height='58' rx='8' fill='#14532d' stroke='#22c55e' stroke-width='3'/> <g fill='#111827' stroke='#475569'> <rect x='52' y='76' width='34' height='30' rx='3'/><rect x='96' y='76' width='34' height='30' rx='3'/> <rect x='140' y='76' width='34' height='30' rx='3'/><rect x='184' y='76' width='34' height='30' rx='3'/> <rect x='228' y='76' width='34' height='30' rx='3'/></g> <g fill='#f59e0b'><rect x='48' y='120' width='10' height='14'/><rect x='66' y='120' width='10' height='14'/><rect x='84' y='120' width='10' height='14'/><rect x='112' y='120' width='10' height='14'/><rect x='130' y='120' width='10' height='14'/><rect x='148' y='120' width='10' height='14'/><rect x='166' y='120' width='10' height='14'/><rect x='194' y='120' width='10' height='14'/><rect x='212' y='120' width='10' height='14'/><rect x='230' y='120' width='10' height='14'/><rect x='248' y='120' width='10' height='14'/></g> <text x='160' y='56' text-anchor='middle' fill='#e8f1ff' font-size='16' font-weight='800'>RAM DDR</text></g></svg>"],
-['Memori Flash / Penyimpanan','Menyimpan RouterOS/IOS, konfigurasi, cadangan, dan berkas sistem.',"<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'> <rect x='70' y='42' width='180' height='96' rx='12' fill='#1e293b' stroke='#38bdf8' stroke-width='3'/> <rect x='92' y='62' width='92' height='56' rx='6' fill='#0f172a' stroke='#64748b' stroke-width='2'/> <text x='138' y='86' text-anchor='middle' fill='#e8f1ff' font-size='16' font-weight='800'>FLASH</text> <text x='138' y='106' text-anchor='middle' fill='#7dd3fc' font-size='12'>NAND</text> <g fill='#f59e0b'><rect x='198' y='66' width='32' height='8'/><rect x='198' y='84' width='32' height='8'/><rect x='198' y='102' width='32' height='8'/></g> <g stroke='#94a3b8' stroke-width='3'><path d='M92 138v16M116 138v16M140 138v16M164 138v16M188 138v16M212 138v16'/></g> <path d='M82 58h156' stroke='#f97316' stroke-width='4' stroke-linecap='round'/></svg>"],
-['Port Ethernet','Menghubungkan kabel UTP. Periksa kecepatan link, duplex, dan lampu indikator.',"<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'> <rect x='82' y='32' width='156' height='116' rx='10' fill='#334155' stroke='#94a3b8' stroke-width='3'/> <rect x='102' y='52' width='116' height='76' rx='6' fill='#020617' stroke='#64748b' stroke-width='2'/> <g stroke='#f59e0b' stroke-width='4'><path d='M118 58v34M132 58v34M146 58v34M160 58v34M174 58v34M188 58v34M202 58v34'/></g> <rect x='140' y='104' width='40' height='18' fill='#1e293b'/> <circle cx='102' cy='42' r='6' fill='#22c55e'/><circle cx='218' cy='42' r='6' fill='#f59e0b'/> <text x='160' y='166' text-anchor='middle' fill='#e8f1ff' font-size='15' font-weight='800'>RJ45 • LAN</text></svg>"],
-['Port SFP','Slot modul fiber optik untuk uplink jarak jauh dan kecepatan tinggi.',"<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'> <g transform='rotate(-7 160 90)'> <rect x='48' y='64' width='190' height='52' rx='8' fill='#cbd5e1' stroke='#64748b' stroke-width='3'/> <rect x='48' y='64' width='42' height='52' fill='#94a3b8'/> <rect x='238' y='72' width='38' height='36' rx='5' fill='#1d4ed8' stroke='#93c5fd' stroke-width='2'/> <circle cx='257' cy='90' r='9' fill='#020617' stroke='#f59e0b' stroke-width='3'/> <path d='M276 90h34' stroke='#38bdf8' stroke-width='6' stroke-linecap='round'/> <g stroke='#475569' stroke-width='3'><path d='M108 78h92M108 92h92M108 106h64'/></g> <text x='145' y='52' text-anchor='middle' fill='#e8f1ff' font-size='16' font-weight='800'>SFP FIBER</text></g></svg>"],
-['Antena Wi-Fi','Memancarkan dan menerima sinyal radio. Posisi antena memengaruhi cakupan.',"<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'> <rect x='82' y='128' width='156' height='34' rx='10' fill='#111827' stroke='#475569' stroke-width='3'/> <g fill='#22c55e'><circle cx='112' cy='145' r='5'/><circle cx='136' cy='145' r='5'/></g> <g fill='#f59e0b'><rect x='176' y='138' width='18' height='14'/><rect x='202' y='138' width='18' height='14'/></g> <path d='M112 128L82 42' stroke='#e5e7eb' stroke-width='13' stroke-linecap='round'/> <path d='M208 128L238 42' stroke='#e5e7eb' stroke-width='13' stroke-linecap='round'/> <g fill='none' stroke='#38bdf8' stroke-width='6' stroke-linecap='round'> <path d='M128 58a48 48 0 0 1 64 0'/><path d='M112 36a76 76 0 0 1 96 0'/></g> <circle cx='160' cy='82' r='8' fill='#f97316'/></svg>"],
-['Catu Daya','Mengubah listrik menjadi tegangan kerja perangkat. Gunakan adaptor sesuai spesifikasi.',"<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'> <rect x='58' y='58' width='118' height='78' rx='16' fill='#111827' stroke='#64748b' stroke-width='3'/> <circle cx='92' cy='92' r='7' fill='#22c55e'/> <text x='128' y='99' text-anchor='middle' fill='#e8f1ff' font-size='15' font-weight='800'>12V ⎓</text> <path d='M58 86H30M58 110H30' stroke='#cbd5e1' stroke-width='7' stroke-linecap='round'/> <path d='M176 98c42 0 34 38 72 38' fill='none' stroke='#e5e7eb' stroke-width='7' stroke-linecap='round'/> <rect x='246' y='124' width='34' height='20' rx='6' fill='#334155' stroke='#94a3b8' stroke-width='2'/> <circle cx='263' cy='134' r='5' fill='#020617'/> <path d='M286 82l-24 36h20l-14 30 38-44h-22l16-22z' fill='#f59e0b'/></svg>"],
-['Pendingin (Heatsink)','Membuang panas CPU agar perangkat stabil saat beban tinggi.',"<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'> <g> <rect x='72' y='126' width='176' height='22' rx='5' fill='#64748b'/> <g fill='#cbd5e1' stroke='#64748b' stroke-width='2'> <rect x='82' y='48' width='16' height='82'/><rect x='110' y='48' width='16' height='82'/> <rect x='138' y='48' width='16' height='82'/><rect x='166' y='48' width='16' height='82'/> <rect x='194' y='48' width='16' height='82'/><rect x='222' y='48' width='16' height='82'/></g> <g fill='none' stroke='#f97316' stroke-width='5' stroke-linecap='round'> <path d='M104 38c-10-10 10-14 0-24'/><path d='M160 38c-10-10 10-14 0-24'/><path d='M216 38c-10-10 10-14 0-24'/></g> <text x='160' y='168' text-anchor='middle' fill='#e8f1ff' font-size='15' font-weight='800'>HEATSINK ALUMINIUM</text></g></svg>"]
+['Firewall', 'Gerbang penjaga jaringan: menyaring lalu lintas masuk dan keluar berdasarkan aturan. Tolak yang tidak perlu, izinkan hanya layanan yang memang dipakai.', "<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'><circle cx='160' cy='82' r='58' fill='#0a1830' stroke='#f97316' stroke-width='4'/><text x='160' y='104' text-anchor='middle' font-size='58'>🛡️</text><text x='160' y='166' text-anchor='middle' fill='#e8f1ff' font-size='16' font-weight='800'>FIREWALL</text></svg>"],
+['Autentikasi Multifaktor (MFA)', 'Lapisan kedua setelah kata sandi: kode aplikasi autentikator, sidik jari, atau kunci keamanan. Akun tetap aman walau kata sandi bocor.', "<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'><circle cx='160' cy='82' r='58' fill='#0a1830' stroke='#22c55e' stroke-width='4'/><text x='160' y='104' text-anchor='middle' font-size='58'>🔐</text><text x='160' y='166' text-anchor='middle' fill='#e8f1ff' font-size='16' font-weight='800'>MFA</text></svg>"],
+['Kata Sandi Kuat', 'Panjang, unik tiap akun, tidak memakai tanggal lahir. Gunakan pengelola kata sandi dan jangan pernah membagikannya.', "<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'><circle cx='160' cy='82' r='58' fill='#0a1830' stroke='#38bdf8' stroke-width='4'/><text x='160' y='104' text-anchor='middle' font-size='58'>🔑</text><text x='160' y='166' text-anchor='middle' fill='#e8f1ff' font-size='16' font-weight='800'>KATA SANDI</text></svg>"],
+['Waspada Phishing', 'Periksa pengirim, alamat tautan, dan rasa urgensi. Terapkan S.T.O.P.: Stop, Think, Observe, Proceed with caution sebelum klik.', "<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'><circle cx='160' cy='82' r='58' fill='#0a1830' stroke='#f59e0b' stroke-width='4'/><text x='160' y='104' text-anchor='middle' font-size='58'>🎣</text><text x='160' y='166' text-anchor='middle' fill='#e8f1ff' font-size='16' font-weight='800'>ANTI-PHISHING</text></svg>"],
+['Cadangan Data (Backup)', 'Simpan salinan data penting terpisah dari perangkat utama, uji pemulihannya. Cadangan adalah penyelamat saat ransomware menyerang.', "<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'><circle cx='160' cy='82' r='58' fill='#0a1830' stroke='#a78bfa' stroke-width='4'/><text x='160' y='104' text-anchor='middle' font-size='58'>💾</text><text x='160' y='166' text-anchor='middle' fill='#e8f1ff' font-size='16' font-weight='800'>BACKUP</text></svg>"],
+['VPN', 'Terowongan terenkripsi untuk akses jarak jauh dan Wi-Fi publik, agar data tidak mudah disadap di tengah jalan.', "<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'><circle cx='160' cy='82' r='58' fill='#0a1830' stroke='#34d399' stroke-width='4'/><text x='160' y='104' text-anchor='middle' font-size='58'>🕳️</text><text x='160' y='166' text-anchor='middle' fill='#e8f1ff' font-size='16' font-weight='800'>VPN</text></svg>"],
+['Wi-Fi Aman', 'Ganti kata sandi bawaan router, pakai WPA2/WPA3, kata sandi Wi-Fi kuat, dan pisahkan jaringan tamu dari jaringan utama.', "<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'><circle cx='160' cy='82' r='58' fill='#0a1830' stroke='#60a5fa' stroke-width='4'/><text x='160' y='104' text-anchor='middle' font-size='58'>📶</text><text x='160' y='166' text-anchor='middle' fill='#e8f1ff' font-size='16' font-weight='800'>WI-FI AMAN</text></svg>"],
+['Log & Pemantauan', 'Catatan aktivitas membantu mendeteksi serangan sejak dini dan menelusuri penyebab insiden setelah kejadian.', "<svg class='part-img' viewBox='0 0 320 180' role='img' aria-label='Gambar komponen' xmlns='http://www.w3.org/2000/svg'><circle cx='160' cy='82' r='58' fill='#0a1830' stroke='#fb7185' stroke-width='4'/><text x='160' y='104' text-anchor='middle' font-size='58'>📊</text><text x='160' y='166' text-anchor='middle' fill='#e8f1ff' font-size='16' font-weight='800'>LOG & MONITORING</text></svg>"]
 ];
 document.getElementById('parts').innerHTML=partsData.map((p,i)=>'<div class="card part" onclick="showPart('+i+')">'+p[2]+'<h3>'+p[0]+'</h3><p class="muted">Klik untuk penjelasan</p></div>').join('');
 function showPart(i){document.getElementById('partDetail').innerHTML=partsData[i][2].replace('part-img','part-img-large')+'<h3>'+partsData[i][0]+'</h3><p class="muted">'+partsData[i][1]+'</p>'}
 
-const materi=[
-['MTCNA','RouterOS Dasar','WinBox, identitas, pengguna, cadangan, pemutakhiran, dan atur ulang konfigurasi.'],
-['MTCNA','DHCP & NAT','Server/klien DHCP, masquerade, penerusan porta, dan tembok api dasar.'],
-['MTCNA','Nirkabel','Mode AP/stasiun, SSID, profil keamanan, dan pemindaian frekuensi.'],
-['CCNA','OSI & TCP/IP','Lapisan jaringan, enkapsulasi, IPv4, IPv6, dan pembagian subnet.'],
-['CCNA','VLAN & Trunk','Membuat VLAN, porta akses, trunk 802.1Q, dan perutean antar-VLAN.'],
-['CCNA','OSPF','Tetangga, area, biaya, dan verifikasi tabel perutean.'],
-['LPIC-1','Baris Perintah Linux','Berkas, izin akses, proses, paket, dan shell dasar.'],
-['LPIC-1','Booting & Layanan','BIOS/UEFI, bootloader, systemd, catatan log, dan pemecahan masalah booting.'],
-['UKK','Instalasi LAN','Kabel UTP, crimping, pengujian alat uji, dan dokumentasi topologi.'],
-['UKK','Server Linux','IP statis, SSH, web server, DNS, dan DHCP server.'],
-['UKK','Keamanan Jaringan','Kata sandi kuat, tembok api, pemutakhiran, cadangan, dan hak akses.'],
-['UKK','Pemecahan Masalah','Metode OSI, ping, traceroute, cek kabel, IP, gerbang jaringan, dan DNS.']
-];
+const materi=[['Pengantar', 'Apa Itu Keamanan Siber', 'Melindungi sistem, jaringan, dan data dari serangan digital. Tiga pilarnya: kerahasiaan, integritas, dan ketersediaan (CIA).'], ['Pengantar', 'Ancaman Digital', 'Malware, ransomware, phishing, dan serangan kata sandi. Kenali tanda-tandanya sebelum menjadi korban.'], ['Etika Digital', 'Etika Digital & Budaya Keamanan', 'Bijak bermedia sosial, jaga data pribadi warga sekolah, dan bangun budaya sadar keamanan di satuan pendidikan.'], ['Etika Digital', 'Jejak Digital & Data Pribadi', 'Apa yang diunggah sulit dihapus. Batasi data pribadi yang dibagikan dan atur privasi akun.'], ['Ancaman', 'Social Engineering', 'Manipulasi psikologis agar korban menyerahkan akses atau data. Waspadai rasa takut, urgensi, dan iming-iming hadiah.'], ['Ancaman', 'Phishing & S.T.O.P.', 'Stop, Think, Observe, Proceed: berhenti, pikir, amati pengirim dan tautan, baru lanjutkan dengan hati-hati.'], ['Ancaman', 'MFA: Autentikasi Multifaktor', 'Tambahkan lapisan kedua pada akun penting: aplikasi autentikator, biometrik, atau kunci keamanan.'], ['Hardening', 'Hardening OS & Server', 'Perbarui sistem, matikan layanan tak perlu, batasi hak akses, ganti kata sandi bawaan, aktifkan firewall.'], ['Hardening', 'Kata Sandi & Hak Akses', 'Kata sandi panjang dan unik, prinsip hak akses minimum, dan tinjau akun yang tidak lagi dipakai.'], ['Jaringan', 'Firewall', 'Aturan saring lalu lintas: tolak dari luar yang tidak perlu, izinkan layanan resmi saja, catat log-nya.'], ['Jaringan', 'Wi-Fi & VPN Aman', 'WPA2/WPA3, kata sandi router diganti, jaringan tamu terpisah, dan VPN untuk akses jarak jauh.'], ['Insiden', 'Penanganan Insiden & Pemulihan', 'Deteksi, isolasi, analisis, pemulihan dari cadangan bersih, lalu evaluasi dan laporan insiden.']];
 function filterMateri(cat){
   const list=materi.filter(m=>cat==='Semua'||m[0]===cat);
   document.getElementById('materiGrid').innerHTML=list.map(m=>'<div class="card"><span class="badge">'+m[0]+'</span><h3>'+m[1]+'</h3><p class="muted">'+m[2]+'</p></div>').join('');
@@ -238,24 +225,23 @@ function filterMateri(cat){
 filterMateri('Semua');
 
 const cliTasks={
-mikrotik:{title:'Tugas MikroTik: beri identitas LAB-TKJ, tambah IP 192.168.10.1/24 di ether2, buat kumpulan alamat DHCP secara sederhana, lalu lihat IP.',steps:[
-['/system identity set name=LAB-TKJ','Identitas berhasil diubah.'],
-['/ip address add address=192.168.10.1/24 interface=ether2','IP ether2 ditambahkan.'],
-['/ip pool add name=pool-lan ranges=192.168.10.10-192.168.10.100','Kumpulan alamat DHCP dibuat.'],
-['/ip address print','0 192.168.10.1/24 ether2\nSelesai. Konfigurasi dasar benar.']]},
-cisco:{title:'Tugas Cisco: masuk mode EXEC istimewa, terminal konfigurasi, nama host SW-LAB, buat VLAN 10, simpan konfigurasi.',steps:[
-['enable','Switch#'],
-['configure terminal','Switch(config)#'],
-['hostname SW-LAB','SW-LAB(config)#'],
-['vlan 10','SW-LAB(config-vlan)# VLAN 10 dibuat.'],
-['write memory','Menyimpan konfigurasi...\n[OK] Selesai.']]}
+mikrotik:{title:'Tugas Firewall MikroTik: beri identitas LAB-CYBER, tambah IP 192.168.20.1/24 di ether2, tolak akses WinBox dari luar, lalu lihat aturan firewall.',steps:[
+['/system identity set name=LAB-CYBER','Identitas berhasil diubah.'],
+['/ip address add address=192.168.20.1/24 interface=ether2','IP ether2 ditambahkan.'],
+['/ip firewall filter add chain=input protocol=tcp dst-port=8291 action=drop','Akses WinBox dari luar ditolak. Firewall aktif.'],
+['/ip firewall filter print','0 chain=input protocol=tcp dst-port=8291 action=drop\nSelesai. Firewall dasar benar.']]},
+cisco:{title:'Tugas Hardening Server Linux: perbarui paket, aktifkan firewall UFW, izinkan SSH, lalu periksa status firewall.',steps:[
+['sudo apt update','Daftar paket diperbarui.'],
+['sudo ufw enable','Firewall UFW aktif.'],
+['sudo ufw allow ssh','Akses SSH diizinkan.'],
+['sudo ufw status','Status: active\n22/tcp ALLOW Anywhere\nSelesai. Server lebih aman.']]}
 };
 let cliStep=0;
 function resetCli(){
   cliStep=0;
   const mode=document.getElementById('cliMode').value;
   document.getElementById('cliTask').textContent=cliTasks[mode].title;
-  document.getElementById('terminal').textContent=(mode==='mikrotik'?'[admin@MikroTik] > ':'Switch> ')+'Selamat datang di simulasi CLI.\nKetik perintah pertama.';
+  document.getElementById('terminal').textContent=(mode==='mikrotik'?'[admin@MikroTik] > ':'siswa@server:~$ ')+'Selamat datang di simulasi CLI.\nKetik perintah pertama.';
   document.getElementById('cliFeedback').textContent='Langkah 1 dari '+cliTasks[mode].steps.length;
 }
 function norm(s){return s.trim().toLowerCase().replace(/\s+/g,' ')}
@@ -281,28 +267,13 @@ function cliHint(){
 }
 resetCli();
 
-const trouble=[
-['Semua PC tidak bisa internet, tetapi bisa ping gerbang jaringan. Langkah pertama?',['Cek DNS dan perutean/NAT di router','Ganti semua kabel','Pasang ulang PC'],0,'Ping gerbang jaringan berhasil berarti LAN lokal jalan. Periksa DNS, rute bawaan, dan NAT.'],
-['Satu PC tidak dapat IP dari DHCP, PC lain normal.',['Cek kabel, port switch, dan DHCP client PC itu','Mulai ulang server sekolah','Ganti IP gateway'],0,'Masalah satu perangkat: periksa fisik dan konfigurasi klien terlebih dahulu.'],
-['Wi-Fi terlihat tetapi selalu gagal tersambung.',['Cek kata sandi/profil keamanan dan jarak sinyal','Hapus semua VLAN','Matikan DHCP'],0,'Periksa pengesahan, mode keamanan, dan kualitas sinyal.']
-];
+const trouble=[['Guru menerima email mengaku dari bank, meminta klik tautan dan memasukkan kata sandi hari ini juga. Langkah pertama?', ['Klik tautan dan login cepat', 'Berhenti, periksa pengirim dan tautan, jangan masukkan kata sandi', 'Balas email meminta bukti'], 1, 'Itu ciri phishing: urgensi dan permintaan kata sandi. Terapkan S.T.O.P. dan laporkan.'], ['Komputer lab tiba-tiba berkasnya terenkripsi dan muncul permintaan tebusan. Langkah pertama?', ['Bayar tebusan agar cepat selesai', 'Putuskan dari jaringan, jangan matikan bukti, laporkan ke penanggung jawab', 'Hapus semua berkas'], 1, 'Itu ransomware. Isolasi perangkat dari jaringan, laporkan, pulihkan dari cadangan bersih.'], ['Siswa memakai Wi-Fi kafe gratis untuk membuka akun sekolah tanpa VPN. Risiko utamanya?', ['Tidak ada risiko', 'Data bisa disadap di jaringan publik', 'Baterai cepat habis'], 1, 'Wi-Fi publik rawan penyadapan. Gunakan VPN dan pastikan situs memakai HTTPS.']];
 document.getElementById('troubleBox').innerHTML=trouble.map((t,i)=>'<div class="card" style="margin-bottom:16px"><h3>Kasus '+(i+1)+'</h3><p>'+t[0]+'</p>'+t[1].map((o,j)=>'<button class="btn" style="display:block;margin:8px 0" onclick="answerTrouble('+i+','+j+')">'+o+'</button>').join('')+'<p class="muted" id="trouble-'+i+'"></p></div>').join('');
 function answerTrouble(i,j){
   document.getElementById('trouble-'+i).textContent=(j===trouble[i][2]?'Benar. ':'Belum tepat. ')+trouble[i][3];
 }
 
-const quiz=[
-['Alamat IP privat kelas C yang umum untuk LAN adalah...',['8.8.8.8','192.168.1.1','172.217.1.1','1.1.1.1'],1],
-['Perintah Linux melihat alamat IP adalah...',['ip a','dir','pingdns','show vlan'],0],
-['Fungsi DHCP adalah...',['Memberi IP otomatis','Memperkuat Wi-Fi','Menyimpan file','Mengenkripsi kabel'],0],
-['VLAN digunakan untuk...',['Memisahkan broadcast domain','Menambah RAM','Mempercepat CPU','Mengganti kabel'],0],
-['Port HTTPS adalah...',['80','21','443','53'],2],
-['NAT masquerade berfungsi...',['Mengubah IP privat ke IP publik','Membuat VLAN','Menghapus routing','Mengatur password'],0],
-['Kabel UTP Cat5e mendukung kecepatan hingga...',['10 Mbps','100 Mbps','1 Gbps','100 Gbps'],2],
-['Perintah Cisco masuk mode EXEC istimewa adalah...',['enable','login','sudo','config'],0],
-['DNS menerjemahkan...',['Nama domain ke IP','IP ke MAC saja','File ke folder','Sinyal ke listrik'],0],
-['Langkah pemecahan masalah pertama saat link mati adalah...',['Cek kabel dan lampu port','Install ulang OS','Ganti router','Hapus DNS'],0]
-];
+const quiz=[['Tiga pilar keamanan siber (CIA) adalah...', ['Kerahasiaan, integritas, ketersediaan', 'Cepat, indah, aman', 'Komputer, internet, aplikasi', 'Kabel, IP, DNS'], 0], ['Phishing adalah...', ['Memancing ikan', 'Penipuan menyamar untuk mencuri data/kata sandi', 'Mempercepat Wi-Fi', 'Cadangan data'], 1], ['MFA membuat akun lebih aman karena...', ['Kata sandi jadi pendek', 'Ada lapisan verifikasi kedua selain kata sandi', 'Tidak perlu kata sandi', 'Akun tidak bisa dibuka'], 1], ['Kata sandi yang baik adalah...', ['Tanggal lahir', '123456', 'Panjang, unik, dan tidak dipakai ulang', 'Nama sekolah'], 2], ['Social engineering memanfaatkan...', ['Kelemahan kabel', 'Manipulasi psikologis manusia', 'Kecepatan CPU', 'Sinyal Wi-Fi'], 1], ['Hardening server berarti...', ['Menambah RAM', 'Memperkuat keamanan: update, batasi akses, matikan layanan tak perlu', 'Mengganti casing', 'Mempercepat booting saja'], 1], ['Fungsi firewall adalah...', ['Menyaring lalu lintas jaringan berdasarkan aturan', 'Menyimpan berkas', 'Memperkuat sinyal', 'Mengisi baterai'], 0], ['Saat ransomware menyerang, langkah pertama yang benar...', ['Membayar tebusan', 'Mengisolasi perangkat dari jaringan dan melapor', 'Mengabaikan', 'Membagikan ke media sosial'], 1], ['VPN berguna untuk...', ['Mengenkripsi koneksi, terutama di Wi-Fi publik', 'Menambah kuota', 'Mempercepat printer', 'Menghapus virus'], 0], ['Cadangan data yang baik adalah...', ['Di folder yang sama', 'Salinan terpisah dan pernah diuji pemulihannya', 'Tidak perlu cadangan', 'Hanya di flashdisk yang selalu terpasang'], 1]];
 document.getElementById('quizBox').innerHTML=quiz.map((q,i)=>'<div class="q"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>').join('')+'</div>').join('');
 async function submitQuiz(){
   let correct=0;
@@ -312,7 +283,7 @@ async function submitQuiz(){
   box.innerHTML='<h3>Nilai: '+lastScore+'</h3><p class="muted">Benar '+correct+' dari '+quiz.length+'. '+(lastScore>=70?'Lulus, silakan buat sertifikat.':'Belum lulus, pelajari materi lalu coba lagi.')+'</p>';
   refreshUser();
   if(supabaseClient&&currentUser&&currentUser.id){
-    await supabaseClient.from('scores').insert({user_id:currentUser.id,quiz_name:'Kuis UKK TKJ',score:lastScore});
+    await supabaseClient.from('scores').insert({user_id:currentUser.id,quiz_name:'Kuis Keamanan Siber',score:lastScore});
   }
 }
 
@@ -321,13 +292,13 @@ async function makeCert(){
   const msg=document.getElementById('certMsg');
   if(lastScore<70){msg.textContent='Nilai terakhir '+lastScore+'. Minimal 70 untuk sertifikat.';return}
   if(!name){msg.textContent='Isi nama lengkap.';return}
-  const code='LAB3D-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  const code='CYBER-'+Math.random().toString(36).slice(2,8).toUpperCase();
   const cert={code:code,name:name,score:lastScore,date:new Date().toLocaleDateString('id-ID')};
   const all=JSON.parse(localStorage.getItem('lab3d_certs')||'{}');all[code]=cert;localStorage.setItem('lab3d_certs',JSON.stringify(all));
   if(supabaseClient&&currentUser&&currentUser.id){
     await supabaseClient.from('certificates').insert({user_id:currentUser.id,code:code,full_name:name,score:lastScore});
   }
-  document.getElementById('certBox').innerHTML='<div class="cert"><h2>SERTIFIKAT SIMULASI LAB 3D TKJ</h2><p>Diberikan kepada</p><h1 style="font-size:38px">'+name+'</h1><p>Telah menyelesaikan Kuis UKK TKJ dengan nilai <b>'+lastScore+'</b></p><p>Kode verifikasi: <b>'+code+'</b><br>Tanggal: '+cert.date+'</p><p>cakbudi.my.id</p></div>';
+  document.getElementById('certBox').innerHTML='<div class="cert"><h2>SERTIFIKAT LAB CYBER SECURITY</h2><p>Diberikan kepada</p><h1 style="font-size:38px">'+name+'</h1><p>Telah menyelesaikan Kuis Keamanan Siber dengan nilai <b>'+lastScore+'</b></p><p>Kode verifikasi: <b>'+code+'</b><br>Tanggal: '+cert.date+'</p><p>cakbudi.my.id</p></div>';
   msg.textContent='Sertifikat dibuat. Simpan kode '+code;
 }
 async function verifyCert(){
@@ -445,14 +416,9 @@ const langPatterns=[
   [/^Kasus (\d+)$/,'Case $1']
 ];
 const langDict={
-'Simulasi LAB 3D TKJ — cakbudi.my.id':'3D TKJ Lab Simulation — cakbudi.my.id',
-'LAB VIRTUAL TKJ':'TKJ VIRTUAL LAB',
-'Kenali Perangkat.':'Explore Hardware.',
 'Pahami Teknologi.':'Understand Technology.',
 'Kuasai TI.':'Master IT.',
-'Belajar perangkat jaringan dalam 3D, latihan konfigurasi MikroTik dan Cisco, pemecahan masalah seperti teknisi, persiapan MTCNA, CCNA, LPIC-1, dan UKK TKJ.':'Learn network devices in 3D, practise MikroTik and Cisco configuration, troubleshoot like a technician, and prepare for MTCNA, CCNA, LPIC-1, and the TKJ UKK exam.',
 'Mulai Lab 3D':'Start 3D Lab',
-'Latihan UKK':'UKK Practice',
 'Mode tamu: semua simulasi bisa dicoba. Masuk untuk menyimpan nilai dan sertifikat.':'Guest mode: try every simulation. Sign in to save your scores and certificates.',
 'Seret untuk memutar • roda tetikus untuk memperbesar':'Drag to rotate • mouse wheel to zoom',
 'Router MikroTik':'MikroTik Router',
@@ -462,23 +428,19 @@ const langDict={
 'Lihat cara kerjanya':'See how it works',
 'Putar router, switch, dan server. Pisahkan komponen dan pelajari fungsi tiap bagian.':'Rotate the router, switch, and server. Separate the components and learn what each part does.',
 'Bangun jaringan':'Build a network',
-'Latihan perintah MikroTik RouterOS dan Cisco IOS dengan pemeriksaan jawaban.':'Practise MikroTik RouterOS and Cisco IOS commands with answer checking.',
 'Siap ujian':'Exam ready',
 'Kuis jaringan, Linux, dan pemecahan masalah dengan nilai dan pembahasan.':'Networking, Linux, and troubleshooting quizzes with scores and explanations.',
 'Sertifikat terverifikasi':'Verifiable certificate',
 'Nilai minimal 70 dapat membuat sertifikat berkode yang bisa diperiksa.':'Score at least 70 to create a coded certificate that can be verified.',
-'Lab Perangkat Keras 3D':'3D Hardware Lab',
 'Pilih perangkat di panggung 3D Beranda, seret untuk memutar, gunakan penggeser tampilan terurai, lalu klik komponen di bawah.':'Choose a device on the 3D stage on the Home page, drag to rotate it, use the exploded-view slider, then click a component below.',
 'Buka panggung 3D':'Open 3D stage',
 'Pilih komponen':'Select a component',
 'Penjelasan fungsi komponen akan tampil di sini.':'An explanation of the component will appear here.',
 'Klik untuk penjelasan':'Click for explanation',
 'Gambar komponen':'Component image',
-'Materi Sertifikasi & UKK':'Certification & UKK Materials',
 'Simulasi Konfigurasi':'Configuration Simulation',
 'Ketik perintah lalu Enter':'Type a command, then press Enter',
 'Pemecahan Masalah Seperti Teknisi':'Troubleshooting Like a Technician',
-'Kuis UKK TKJ':'TKJ UKK Quiz',
 '10 soal. Nilai minimal 70 untuk sertifikat.':'10 questions. Minimum score 70 for a certificate.',
 'Kumpulkan Jawaban':'Submit Answers',
 'Buat sertifikat':'Create a certificate',
@@ -494,11 +456,9 @@ const langDict={
 'Masuk daring Supabase aktif.':'Supabase online sign-in is active.',
 'Minimal 6 karakter':'At least 6 characters',
 'Kata sandi':'Password',
-'Dibuat untuk pembelajaran TKJ':'Made for TKJ learning',
 'Beranda':'Home',
 'Materi':'Materials',
 'Pemecahan Masalah':'Troubleshooting',
-'Kuis UKK':'UKK Quiz',
 'Sertifikat':'Certificate',
 'Simulasi':'Simulation',
 'Perangkat':'Device',
@@ -546,12 +506,10 @@ const langDict={
 'Kata sandi kuat, tembok api, pemutakhiran, cadangan, dan hak akses.':'Strong passwords, firewall, updates, backups, and access rights.',
 'Metode OSI, ping, traceroute, cek kabel, IP, gerbang jaringan, dan DNS.':'OSI method, ping, traceroute, and checking cables, IP, gateway, and DNS.',
 /* CLI */
-'Tugas MikroTik: beri identitas LAB-TKJ, tambah IP 192.168.10.1/24 di ether2, buat kumpulan alamat DHCP secara sederhana, lalu lihat IP.':'MikroTik task: set the identity to LAB-TKJ, add IP 192.168.10.1/24 on ether2, create a simple DHCP address pool, then view the IP.',
 'Identitas berhasil diubah.':'Identity changed successfully.',
 'IP ether2 ditambahkan.':'ether2 IP address added.',
 'Kumpulan alamat DHCP dibuat.':'DHCP address pool created.',
 'Selesai. Konfigurasi dasar benar.':'Done. Basic configuration is correct.',
-'Tugas Cisco: masuk mode EXEC istimewa, terminal konfigurasi, nama host SW-LAB, buat VLAN 10, simpan konfigurasi.':'Cisco task: enter privileged EXEC mode, configuration terminal, hostname SW-LAB, create VLAN 10, and save the configuration.',
 'VLAN 10 dibuat.':'VLAN 10 created.',
 'Menyimpan konfigurasi...':'Saving configuration...',
 'Selamat datang di simulasi CLI.':'Welcome to the CLI simulation.',
@@ -599,7 +557,6 @@ const langDict={
 'Menghapus routing':'Delete routing',
 'Mengatur password':'Set passwords',
 'Kabel UTP Cat5e mendukung kecepatan hingga...':'Cat5e UTP cable supports speeds up to...',
-'Perintah Cisco masuk mode EXEC istimewa adalah...':'The Cisco command to enter privileged EXEC mode is...',
 'DNS menerjemahkan...':'DNS translates...',
 'Nama domain ke IP':'Domain names to IP addresses',
 'IP ke MAC saja':'IP to MAC only',
@@ -622,14 +579,14 @@ const langDict={
 'Berhasil masuk mode peraga.':'Signed in to demo mode successfully.',
 'Sudah keluar.':'Signed out.',
 'Isi nama lengkap.':'Enter your full name.',
-'SERTIFIKAT SIMULASI LAB 3D TKJ':'3D TKJ LAB SIMULATION CERTIFICATE',
 'Diberikan kepada':'Presented to',
-'Telah menyelesaikan Kuis UKK TKJ dengan nilai':'Has completed the TKJ UKK Quiz with a score of',
 'Kode verifikasi:':'Verification code:',
 'Tanggal:':'Date:',
 'Kode tidak ditemukan di perangkat/database ini.':'Code not found on this device/database.',
 'Model 3D memerlukan koneksi internet untuk memuat Three.js.':'The 3D model needs an internet connection to load Three.js.'
 };
+Object.assign(langDict,{"Lab Cyber Security — cakbudi.my.id": "Cyber Security Lab — cakbudi.my.id", "LAB VIRTUAL KEAMANAN SIBER": "CYBER SECURITY VIRTUAL LAB", "Kenali Ancaman.": "Know the Threats.", "Lindungi Data.": "Protect the Data.", "Amankan Sekolah.": "Secure the School.", "Belajar keamanan siber dari materi kemarin: pengantar keamanan siber, etika digital, social engineering, autentikasi multifaktor (MFA), hardening server, firewall, Wi-Fi, VPN, serta penanganan insiden dan pemulihan data.": "Learn cyber security: introduction, digital ethics, social engineering, multi-factor authentication (MFA), server hardening, firewall, Wi-Fi, VPN, incident handling and data recovery.", "Latihan Kuis": "Quiz Practice", "Wi-Fi / VPN": "Wi-Fi / VPN", "Server Aman": "Secure Server", "Lihat lapisan pertahanan": "See the defence layers", "Putar firewall, perangkat Wi-Fi/VPN, dan server. Pisahkan komponen dan pelajari fungsi tiap lapisan keamanan.": "Rotate the firewall, Wi-Fi/VPN device, and server. Separate the components and learn each security layer.", "Amankan akun": "Secure your accounts", "Kata sandi kuat, autentikasi multifaktor, dan waspada social engineering serta phishing.": "Strong passwords, multi-factor authentication, and awareness of social engineering and phishing.", "Tangani insiden": "Handle incidents", "Kenali tanda serangan, isolasi perangkat, laporkan, pulihkan data dari cadangan, lalu evaluasi.": "Recognise attack signs, isolate the device, report, restore data from backup, then evaluate.", "Lab Keamanan Siber 3D": "3D Cyber Security Lab", "Pilih lapisan pertahanan di panggung 3D Beranda, seret untuk memutar, gunakan penggeser tampilan terurai, lalu klik komponen keamanan di bawah.": "Choose a defence layer on the 3D stage on the Home page, drag to rotate, use the exploded-view slider, then click a security component below.", "Materi Keamanan Siber": "Cyber Security Materials", "Pengantar": "Introduction", "Etika Digital": "Digital Ethics", "Ancaman": "Threats", "Jaringan": "Network", "Insiden": "Incidents", "Simulasi Pertahanan": "Defence Simulation", "Firewall MikroTik": "MikroTik Firewall", "Hardening Server Linux": "Linux Server Hardening", "Tangani Insiden Seperti Tim Keamanan": "Handle Incidents Like a Security Team", "Kuis Keamanan Siber": "Cyber Security Quiz", "Kuis": "Quiz", "Lab Cyber Security • cakbudi.my.id • Budi Santosa, S.T. — Guru Informatika SMK Negeri 12 Surabaya • Untuk Siswa SMK": "Cyber Security Lab • cakbudi.my.id • Budi Santosa, S.T. — Informatics Teacher, SMK Negeri 12 Surabaya • For Vocational Students", "SERTIFIKAT LAB CYBER SECURITY": "CYBER SECURITY LAB CERTIFICATE", "Telah menyelesaikan Kuis Keamanan Siber dengan nilai": "Has completed the Cyber Security Quiz with a score of", "Gerbang penjaga jaringan: menyaring lalu lintas masuk dan keluar berdasarkan aturan. Tolak yang tidak perlu, izinkan hanya layanan yang memang dipakai.": "The network gatekeeper: filters incoming and outgoing traffic by rules. Deny what is unnecessary, allow only services actually used.", "Autentikasi Multifaktor (MFA)": "Multi-Factor Authentication (MFA)", "Lapisan kedua setelah kata sandi: kode aplikasi autentikator, sidik jari, atau kunci keamanan. Akun tetap aman walau kata sandi bocor.": "A second layer after the password: authenticator app code, fingerprint, or security key. The account stays safe even if the password leaks.", "Kata Sandi Kuat": "Strong Passwords", "Panjang, unik tiap akun, tidak memakai tanggal lahir. Gunakan pengelola kata sandi dan jangan pernah membagikannya.": "Long, unique per account, never a birth date. Use a password manager and never share it.", "Waspada Phishing": "Beware of Phishing", "Periksa pengirim, alamat tautan, dan rasa urgensi. Terapkan S.T.O.P.: Stop, Think, Observe, Proceed with caution sebelum klik.": "Check the sender, link address, and urgency. Apply S.T.O.P. before clicking.", "Cadangan Data (Backup)": "Data Backup", "Simpan salinan data penting terpisah dari perangkat utama, uji pemulihannya. Cadangan adalah penyelamat saat ransomware menyerang.": "Keep copies of important data separate from the main device and test restoration. Backups save you from ransomware.", "Terowongan terenkripsi untuk akses jarak jauh dan Wi-Fi publik, agar data tidak mudah disadap di tengah jalan.": "An encrypted tunnel for remote access and public Wi-Fi, so data is not easily intercepted.", "Wi-Fi Aman": "Secure Wi-Fi", "Ganti kata sandi bawaan router, pakai WPA2/WPA3, kata sandi Wi-Fi kuat, dan pisahkan jaringan tamu dari jaringan utama.": "Change the router default password, use WPA2/WPA3, a strong Wi-Fi password, and separate guest from main network.", "Log & Pemantauan": "Logs & Monitoring", "Catatan aktivitas membantu mendeteksi serangan sejak dini dan menelusuri penyebab insiden setelah kejadian.": "Activity logs help detect attacks early and trace incident causes afterwards.", "Apa Itu Keamanan Siber": "What Is Cyber Security", "Melindungi sistem, jaringan, dan data dari serangan digital. Tiga pilarnya: kerahasiaan, integritas, dan ketersediaan (CIA).": "Protecting systems, networks, and data from digital attacks. Its three pillars: confidentiality, integrity, availability (CIA).", "Ancaman Digital": "Digital Threats", "Malware, ransomware, phishing, dan serangan kata sandi. Kenali tanda-tandanya sebelum menjadi korban.": "Malware, ransomware, phishing, and password attacks. Recognise the signs before becoming a victim.", "Etika Digital & Budaya Keamanan": "Digital Ethics & Security Culture", "Bijak bermedia sosial, jaga data pribadi warga sekolah, dan bangun budaya sadar keamanan di satuan pendidikan.": "Be wise on social media, protect school members’ personal data, and build a security-aware culture.", "Jejak Digital & Data Pribadi": "Digital Footprint & Personal Data", "Apa yang diunggah sulit dihapus. Batasi data pribadi yang dibagikan dan atur privasi akun.": "What is uploaded is hard to erase. Limit shared personal data and set account privacy.", "Manipulasi psikologis agar korban menyerahkan akses atau data. Waspadai rasa takut, urgensi, dan iming-iming hadiah.": "Psychological manipulation to make victims hand over access or data. Beware fear, urgency, and prize bait.", "Stop, Think, Observe, Proceed: berhenti, pikir, amati pengirim dan tautan, baru lanjutkan dengan hati-hati.": "Stop, Think, Observe, Proceed: pause, think, examine sender and link, then proceed carefully.", "MFA: Autentikasi Multifaktor": "MFA: Multi-Factor Authentication", "Tambahkan lapisan kedua pada akun penting: aplikasi autentikator, biometrik, atau kunci keamanan.": "Add a second layer to important accounts: authenticator app, biometrics, or security key.", "Hardening OS & Server": "OS & Server Hardening", "Perbarui sistem, matikan layanan tak perlu, batasi hak akses, ganti kata sandi bawaan, aktifkan firewall.": "Update the system, disable unneeded services, limit access rights, change default passwords, enable the firewall.", "Kata Sandi & Hak Akses": "Passwords & Access Rights", "Kata sandi panjang dan unik, prinsip hak akses minimum, dan tinjau akun yang tidak lagi dipakai.": "Long unique passwords, least-privilege principle, and review unused accounts.", "Aturan saring lalu lintas: tolak dari luar yang tidak perlu, izinkan layanan resmi saja, catat log-nya.": "Traffic filtering rules: deny unneeded outside access, allow official services only, log everything.", "Wi-Fi & VPN Aman": "Secure Wi-Fi & VPN", "WPA2/WPA3, kata sandi router diganti, jaringan tamu terpisah, dan VPN untuk akses jarak jauh.": "WPA2/WPA3, changed router password, separate guest network, and VPN for remote access.", "Penanganan Insiden & Pemulihan": "Incident Handling & Recovery", "Deteksi, isolasi, analisis, pemulihan dari cadangan bersih, lalu evaluasi dan laporan insiden.": "Detect, isolate, analyse, recover from clean backups, then evaluate and report the incident.", "Tugas Firewall MikroTik: beri identitas LAB-CYBER, tambah IP 192.168.20.1/24 di ether2, tolak akses WinBox dari luar, lalu lihat aturan firewall.": "MikroTik Firewall task: set identity LAB-CYBER, add IP 192.168.20.1/24 on ether2, deny outside WinBox access, then view firewall rules.", "Akses WinBox dari luar ditolak. Firewall aktif.": "Outside WinBox access denied. Firewall active.", "Selesai. Firewall dasar benar.": "Done. Basic firewall is correct.", "Tugas Hardening Server Linux: perbarui paket, aktifkan firewall UFW, izinkan SSH, lalu periksa status firewall.": "Linux Server Hardening task: update packages, enable UFW firewall, allow SSH, then check firewall status.", "Daftar paket diperbarui.": "Package list updated.", "Firewall UFW aktif.": "UFW firewall active.", "Akses SSH diizinkan.": "SSH access allowed.", "Selesai. Server lebih aman.": "Done. The server is more secure."});
+Object.assign(langDict,{"Guru menerima email mengaku dari bank, meminta klik tautan dan memasukkan kata sandi hari ini juga. Langkah pertama?": "A teacher receives an email claiming to be from a bank, asking to click a link and enter a password today. First step?", "Klik tautan dan login cepat": "Click the link and log in quickly", "Berhenti, periksa pengirim dan tautan, jangan masukkan kata sandi": "Stop, check sender and link, do not enter the password", "Balas email meminta bukti": "Reply asking for proof", "Itu ciri phishing: urgensi dan permintaan kata sandi. Terapkan S.T.O.P. dan laporkan.": "That is phishing: urgency plus a password request. Apply S.T.O.P. and report it.", "Komputer lab tiba-tiba berkasnya terenkripsi dan muncul permintaan tebusan. Langkah pertama?": "Lab computer files are suddenly encrypted with a ransom demand. First step?", "Bayar tebusan agar cepat selesai": "Pay the ransom to finish quickly", "Putuskan dari jaringan, jangan matikan bukti, laporkan ke penanggung jawab": "Disconnect from the network, preserve evidence, report to the person in charge", "Hapus semua berkas": "Delete all files", "Itu ransomware. Isolasi perangkat dari jaringan, laporkan, pulihkan dari cadangan bersih.": "That is ransomware. Isolate the device, report, restore from clean backups.", "Siswa memakai Wi-Fi kafe gratis untuk membuka akun sekolah tanpa VPN. Risiko utamanya?": "A student uses free cafe Wi-Fi to open a school account without VPN. Main risk?", "Tidak ada risiko": "No risk", "Data bisa disadap di jaringan publik": "Data can be intercepted on a public network", "Baterai cepat habis": "Battery drains fast", "Wi-Fi publik rawan penyadapan. Gunakan VPN dan pastikan situs memakai HTTPS.": "Public Wi-Fi is prone to interception. Use a VPN and ensure HTTPS.", "Tiga pilar keamanan siber (CIA) adalah...": "The three pillars of cyber security (CIA) are...", "Kerahasiaan, integritas, ketersediaan": "Confidentiality, integrity, availability", "Cepat, indah, aman": "Fast, beautiful, safe", "Komputer, internet, aplikasi": "Computer, internet, applications", "Phishing adalah...": "Phishing is...", "Memancing ikan": "Fishing", "Penipuan menyamar untuk mencuri data/kata sandi": "Impersonation fraud to steal data/passwords", "Mempercepat Wi-Fi": "Speeding up Wi-Fi", "Cadangan data": "Data backup", "MFA membuat akun lebih aman karena...": "MFA makes accounts safer because...", "Kata sandi jadi pendek": "Passwords become shorter", "Ada lapisan verifikasi kedua selain kata sandi": "There is a second verification layer besides the password", "Tidak perlu kata sandi": "No password needed", "Akun tidak bisa dibuka": "The account cannot be opened", "Kata sandi yang baik adalah...": "A good password is...", "Tanggal lahir": "Birth date", "Panjang, unik, dan tidak dipakai ulang": "Long, unique, and not reused", "Nama sekolah": "School name", "Social engineering memanfaatkan...": "Social engineering exploits...", "Kelemahan kabel": "Cable weakness", "Manipulasi psikologis manusia": "Human psychological manipulation", "Kecepatan CPU": "CPU speed", "Sinyal Wi-Fi": "Wi-Fi signal", "Hardening server berarti...": "Server hardening means...", "Menambah RAM": "Adding RAM", "Memperkuat keamanan: update, batasi akses, matikan layanan tak perlu": "Strengthening security: update, limit access, disable unneeded services", "Mengganti casing": "Changing the case", "Mempercepat booting saja": "Only speeding up booting", "Fungsi firewall adalah...": "The function of a firewall is...", "Menyaring lalu lintas jaringan berdasarkan aturan": "Filtering network traffic by rules", "Menyimpan berkas": "Storing files", "Memperkuat sinyal": "Boosting signal", "Mengisi baterai": "Charging battery", "Saat ransomware menyerang, langkah pertama yang benar...": "When ransomware attacks, the correct first step is...", "Membayar tebusan": "Paying the ransom", "Mengisolasi perangkat dari jaringan dan melapor": "Isolating the device from the network and reporting", "Mengabaikan": "Ignoring it", "Membagikan ke media sosial": "Sharing it on social media", "VPN berguna untuk...": "A VPN is useful for...", "Mengenkripsi koneksi, terutama di Wi-Fi publik": "Encrypting connections, especially on public Wi-Fi", "Menambah kuota": "Adding data quota", "Mempercepat printer": "Speeding up printers", "Menghapus virus": "Removing viruses", "Cadangan data yang baik adalah...": "A good data backup is...", "Di folder yang sama": "In the same folder", "Salinan terpisah dan pernah diuji pemulihannya": "A separate copy with tested restoration", "Tidak perlu cadangan": "No backup needed", "Hanya di flashdisk yang selalu terpasang": "Only on an always-plugged flash drive"});
 const langEntries=Object.entries(langDict).sort((a,b)=>b[0].length-a[0].length);
 const origText=new WeakMap(),appliedText=new WeakMap(),origAttr=new WeakMap();
 function translateString(s){
@@ -672,11 +629,9 @@ function setLanguage(lang){
   currentLang=(lang==='en')?'en':'id';
   localStorage.setItem('lab3d_lang',currentLang);
   document.documentElement.lang=currentLang;
-  document.title=currentLang==='en'?'3D TKJ Lab Simulation — cakbudi.my.id':'Simulasi LAB 3D TKJ — cakbudi.my.id';
+  document.title=currentLang==='en'?'Cyber Security Lab — cakbudi.my.id':'Lab Cyber Security — cakbudi.my.id';
   const meta=document.querySelector('meta[name="description"]');
-  if(meta)meta.setAttribute('content',currentLang==='en'
-    ?'3D TKJ virtual lab: network hardware, MikroTik, Cisco, Linux, troubleshooting, UKK practice and certificates.'
-    :'Lab virtual 3D TKJ: perangkat keras jaringan, MikroTik, Cisco, Linux, pemecahan masalah, latihan UKK dan sertifikat.');
+  if(meta)meta.setAttribute('content',currentLang==='en'?'Cyber Security Lab: introduction, digital ethics, social engineering, MFA, hardening, firewall, Wi-Fi, VPN, incident handling, quiz and certificate.':'Lab Cyber Security: pengantar keamanan siber, etika digital, social engineering, MFA, hardening server, firewall, Wi-Fi, VPN, penanganan insiden, kuis dan sertifikat.');
   const bi=document.getElementById('langId'),be=document.getElementById('langEn');
   if(bi){bi.classList.toggle('active',currentLang==='id');bi.setAttribute('aria-pressed',currentLang==='id')}
   if(be){be.classList.toggle('active',currentLang==='en');be.setAttribute('aria-pressed',currentLang==='en')}
